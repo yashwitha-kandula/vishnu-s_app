@@ -1,0 +1,113 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Vishnu’s Year</title>
+<meta name="claude:search" content="A warm birthday app for two: a cake that opens a message carried by birds, habits, date ideas, a memory board, goals, savings, notes and future letters.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#FCE3C8;--ink:#561C24;--pink:#FBC4C6}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:520px;margin:auto;padding:14px}h1{margin:4px 0;font-size:26px}h2{font-size:18px;margin:0 0 8px}
+section{background:#fff;border-radius:22px;padding:16px;margin:12px 0}
+button,input,textarea,select{font:inherit;color:var(--ink);border-radius:14px;border:2px solid var(--pink);padding:10px;margin:4px 0;background:#fff;box-sizing:border-box;max-width:100%}
+button{background:var(--pink);border:0;min-height:44px;font-weight:600}input,textarea{width:100%}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{flex:1}nav .on{background:var(--ink);color:#fff}
+img{width:100%;border-radius:14px}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pop{position:fixed;inset:0;background:var(--bg);overflow:auto;text-align:center;padding:40px 18px;z-index:9}
+#cake{font-size:130px;background:none}.bird{font-size:44px;display:inline-block;animation:fly 2s ease-out}
+@keyframes fly{from{transform:translate(-100vw,-60px)}}@media(prefers-reduced-motion:reduce){.bird{animation:none}}
+[hidden]{display:none!important}
+main{padding-bottom:110px}#nav{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5;flex-wrap:nowrap}#nav button{font-size:13px;background:none;padding:4px}#nav .on{background:var(--pink);color:var(--ink)}
+section{box-shadow:0 8px 22px #561c2418}.hero{background:var(--ink);color:#fff;font:italic 22px Georgia,serif}.g>section{margin:0}.big{font-size:28px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{flex:1;min-width:40px;font-size:24px;padding:4px}.row .on{outline:3px solid var(--ink)}summary{padding:10px;font-weight:700;cursor:pointer}
+.fx{position:fixed;pointer-events:none;font-size:26px;z-index:20;animation:up 1.2s ease-out forwards}@keyframes up{to{transform:translate(var(--x),-160px) rotate(40deg);opacity:0}}
+button:active{transform:scale(.93)}progress{width:100%;height:18px;accent-color:var(--ink)}
+.pet{font-size:34px;background:none;padding:0 4px}.pet:focus,.pet:active{animation:hop .5s}@keyframes hop{50%{transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}.pet{animation:none!important}}
+</style>
+<div id="pop" hidden><h1>Vishnu, tap the cake 3 times to blow out the candles 🐻🐰</h1><button id="cake" aria-label="Open birthday message">🎂</button><div id="msg" hidden><div><span class="bird">🕊️</span> <span class="bird">💌</span> <span class="bird">🕊️</span></div><section style="font-size:19px">A very happy birthday bujjulu , lots and lots of love and kisses to you . Cheers to your next fantastic years to come and ofcourse with me 😄😁. i promise to cheerish you , torture you, irritate you for the coming years possibly . hope all your dreams come true and have safe and sound year with peace. I love you .<br><br>— Yashu</section><button id="go">Start our year ♥</button></div></div>
+<main><h1><button class="pet" data-pet="1" aria-label="Bear">🐻</button>Vishnu’s Year<button class="pet" data-pet="1" aria-label="Bunny">🐰</button></h1><p id="say" role="status">Tap the bear or bunny ♥</p>
+<div>I am <select id="me" aria-label="Who is using the app"><option>Vishnu</option><option>Yashu</option></select> <select id="theme" aria-label="Template"><option value="#FCE3C8,#6D2932,#FBC4C6">Blush Peach</option><option value="#E8D8C4,#561C24,#C7B7A3">Coffee Cream</option><option value="#E3EED4,#0F2A1D,#AEC3B0">Sage Garden</option></select></div>
+<div id="sync" role="status">Connecting…</div><nav id="nav"></nav><div id="view"></div></main>
+<script>
+const $=i=>document.getElementById(i),get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=iso(new Date());let db=null,items={},tab='Today',ready=false;
+const AZ='Vision board,Beach sunrise at Elliot’s,Craft for each other,DakshinaChitra,Egmore Museum,Filter coffee in Mylapore,Guindy National Park,Homemade lunch swap,Ice cream tasting,Jigsaw afternoon,Karaoke,Library at Anna Centenary,Movie marathon,Night sky at Birla Planetarium,Old photos and stories,Pottery,Quiz battle,Recipe challenge,Semmozhi Poonga,Thrift hunt in Pondy Bazaar,Unplugged day,Art at Cholamandal,Window shopping,X-marks-the-spot hunt,Yes day,Zero-rupee date'.split(',');
+const L='VBCDEFGHIJKLMNOPQRSTUAWXYZ';
+const IDEAS=['Share the best part of your day','Cook or snack together on call','Teach each other one thing','Find a new tiffin spot','Swap playlists','Foodie date within ₹1,000','Gym or walk together, then a treat'];
+let aff=0;const AFF=['You are enough, and you are loved.','One rep, one step, one day at a time.','Your June offer is being built today.','Yashu is cheering for you.','Good food, good health, good heart.'];
+const show=()=>{taps=0;$('cake').textContent='🎂🕯️🕯️🕯️';$('pop').hidden=false};
+function burst(el,ch){const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('span');s.className='fx';s.textContent=ch[i%ch.length];s.style.left=r.left+r.width/2+'px';s.style.top=r.top+'px';s.style.setProperty('--x',(Math.random()*240-120)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}}
+let taps=0;$('cake').onclick=()=>{taps++;burst($('cake'),['✨','🎉','♥']);if(taps<3)$('cake').textContent='🎂'+'🕯️'.repeat(3-taps);else{$('cake').textContent='🎂';$('msg').hidden=false}};$('go').onclick=()=>{$('pop').hidden=true;put('seen','1')};
+if(!get('seen'))show();
+$('me').value=get('me')||'Vishnu';$('me').onchange=()=>{put('me',$('me').value);draw()};
+function theme(v){const c=v.split(',');['--bg','--ink','--pink'].forEach((k,i)=>document.documentElement.style.setProperty(k,c[i]))}
+$('theme').onchange=e=>{theme(e.target.value);put('theme',e.target.value)};if(get('theme')){$('theme').value=get('theme');theme(get('theme'))}
+async function save(id,o){if(!ready)return alertMsg('Still loading, try again in a moment.');
+ if(o)items[id]=o;else delete items[id];
+ try{if(db){const r=db.doc('items/'+id);o?await r.set(o):await r.delete()}else if(!put('items',JSON.stringify(items)))alertMsg('Could not save: storage is full or blocked.')}catch(e){alertMsg('Could not save. Check access or connection.')}draw()}
+const alertMsg=t=>{$('sync').textContent=t};
+const list=t=>Object.entries(items).filter(([,o])=>o.t===t).sort((a,b)=>b[1].d.localeCompare(a[1].d));
+const days=d=>Math.ceil((new Date(d+'T00:00')-new Date(today+'T00:00'))/864e5);
+const sec=(h,x)=>`<section><h2>${h}</h2>${x}</section>`;
+const field=(id,p,type='text')=>`<input id="${id}" type="${type}" placeholder="${p}" aria-label="${p}">`;
+const add=(t,l)=>`<button data-add="${t}">${l}</button>`;
+const del=id=>`<button data-del="${id}" aria-label="Delete">✕</button>`;
+const tick=(id,label)=>`<button data-tick="${esc(id)}">${items[id]?'♥':'♡'} ${esc(label)}</button> `;
+const V={
+Today(){const me=$('me').value,ids=[0,1,2,3,...list('habit').map(([id])=>id)],done=ids.filter(i=>items[`h-${today}-${me}-${i}`]).length;
+ let streak=0;for(const d=new Date();;d.setDate(d.getDate()-1)){const k=`h-${iso(d)}-${me}-`;if(Object.keys(items).some(i=>i.startsWith(k)))streak++;else if(iso(d)!==today)break;if(streak>999||iso(d)<'2026-12-01')break}
+ const mood=items[`mood-${today}-${me}`]?.x,w=items[`water-${today}-${me}`]?.n||0,h=new Date().getHours();
+ const icons=['🍜','🏋️','💖','😴'],names=['Eat mindfully','Gym','Love Yashu','Sleep on time'];
+ const tile=(id,ic,n)=>{const k=`h-${today}-${me}-${id}`;return `<button data-tick="${esc(k)}" aria-pressed="${!!items[k]}" style="${items[k]?'background:var(--ink);color:#fff':''}"><span class="big">${ic}</span><br>${esc(n)}</button>`};
+ return `<section style="background:var(--pink)"><h2>Good ${h<12?'morning':h<17?'afternoon':'evening'}, ${esc(me)} ✨</h2><button data-cake="1">🎂 My birthday letter</button> <button data-hug="1">🤗 Send a hug</button></section>`
+ +`<section class="hero"><p>${AFF[aff%AFF.length]}</p><button data-aff="1">✨ New one</button></section>`
+ +`<div class="g"><section>🔥 Streak<div class="big">${streak} day${streak===1?'':'s'}</div></section><section>🌟 Glow score<div class="big">${Math.round(done/ids.length*100)}%</div><progress max="${ids.length}" value="${done}" aria-label="Habits done"></progress></section></div>`
+ +sec('Tap your wins','<div class="g">'+names.map((n,i)=>tile(i,icons[i],n)).join('')+list('habit').map(([id,o])=>tile(id,'⭐',o.x)).join('')+'</div><details id="dh"><summary>＋ New habit</summary>'+field('habit','Add your own habit')+add('habit','Add habit')+list('habit').map(([id,o])=>`<div>${esc(o.x)} ${del(id)}</div>`).join('')+'</details>')
+ +sec('💧 Water: '+w+' of 8','<div class="row">'+Array.from({length:8},(_,i)=>`<button data-water="${i+1}" aria-label="${i+1} glasses">${i<w?'💧':'🥛'}</button>`).join('')+'</div>')
+ +sec('How do you feel?','<div class="row">'+['😊','😍','🔥','🥺','😴','😰'].map(m=>`<button data-mood="${m}" class="${m===mood?'on':''}">${m}</button>`).join('')+'</div>')
+ +sec('Today’s date idea',IDEAS[(new Date().getDay()+6)%7])
+ +sec('Countdowns','<div class="g">'+[['💍 Anniversary','2027-02-25'],['💼 Placed by June','2027-06-30'],['🎀 Yashu’s day','2027-09-11'],['🎂 Vishnu’s day','2027-12-25']].map(([n,d])=>`<div>${n}<div class="big">${Math.max(0,days(d))}</div>days</div>`).join('')+'</div>')},
+Dates(){const r=AZ.map((n,i)=>{const d=new Date(2026,11,26+14*i);return tick('date-'+i,`${d.getDate()} ${d.toLocaleString('en',{month:'short'})} · ${L[i]}: ${n}`)}).join('');
+ return sec('Surprise us',`<button data-surprise="1">Pick an idea</button><p id="pick"></p>Budget: ₹1,000 per Saturday for both`)+sec('A to Z Saturdays',r)},
+Memories(){return sec('📸 Today’s memory','<details id="dm"><summary>＋ Add a photo</summary>'+'<input id="file" type="file" accept="image/*" aria-label="Photo">'+field('cap','Caption')+add('photo','Save memory')+'</details>')+'<div class="g">'+list('photo').map(([id,o])=>`<section>${/^data:image\/jpeg;base64,[\w+\/=]+$/.test(o.img)?`<img src="${o.img}" alt="${esc(o.x)}">`:''}<div>${esc(o.d)} · ${esc(o.x)}</div>${del(id)}</section>`).join('')+'</div>'},
+Goals(){return sec('2027 goals',['Get fit','Get employed by June','Become financially independent'].map((x,i)=>tick('goal-'+i,x)).join('')+list('goal').map(([id,o])=>tick('gd-'+id,o.x)+del(id)).join('')+'<details id="dg"><summary>＋ New goal</summary>'+field('goal','Add a goal')+add('goal','Add goal')+'</details>')
+ +sec('Savings and investments',`<b>Total: ₹${list('save').reduce((s,[,o])=>s+o.n,0).toLocaleString('en-IN')}</b>`+list('save').map(([id,o])=>`<div>${esc(o.d)} · ${esc(o.x)} · ₹${esc(o.n)} ${del(id)}</div>`).join('')+'<details id="ds"><summary>＋ Log savings</summary>'+field('amt','Amount in ₹','number')+field('save','What for (SIP, FD, trip)')+add('save','Log it')+'</details>')},
+Us(){return sec('Love notes',field('note','Write a message')+add('note','Send ♥')+list('note').map(([id,o])=>`<p><b>${esc(o.by)}</b> (${esc(o.d)}): ${esc(o.x)} ${del(id)}</p>`).join(''))
+ +sec('💌 Letters to our future selves','<details id="dl"><summary>＋ Write a letter</summary><textarea id="letter" rows="4" aria-label="Letter" placeholder="Dear future us"></textarea>Open on'+field('open','Open date','date')+add('letter','Seal letter')+'</details>'+list('letter').map(([,o])=>`<p><b>From ${esc(o.by)}</b>: ${o.open>today?'🔒 opens '+esc(o.open):esc(o.x)}</p>`).join(''))}};
+function draw(){$('nav').innerHTML=Object.keys(V).map(k=>`<button data-tab="${k}" class="${k===tab?'on':''}">${{Today:'✨',Dates:'💕',Memories:'📸',Goals:'🎯',Us:'💌'}[k]}<br>${k}</button>`).join('');
+ const keep={};document.querySelectorAll('#view input:not([type=file]),#view textarea').forEach(e=>keep[e.id]=e.value);const open=[...document.querySelectorAll('#view details[open]')].map(e=>e.id);$('view').innerHTML=V[tab]();open.forEach(i=>{if($(i))$(i).open=true});for(const k in keep)if($(k))$(k).value=keep[k]}
+const shrink=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const s=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.65))};i.onerror=no;i.src=URL.createObjectURL(f)});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if(s.tab){tab=s.tab;$('view').innerHTML='';draw()}
+ if(s.aff){aff++;draw()}
+ if(s.mood){burst(b,[s.mood]);save(`mood-${today}-${$('me').value}`,{t:'mood',d:today,x:s.mood})}
+ if(s.water){burst(b,['💧']);save(`water-${today}-${$('me').value}`,{t:'water',d:today,n:+s.water})}
+ if(s.cake){$('msg').hidden=true;show()}
+ if(s.surprise){const l=[...AZ,...IDEAS];let n=0;const spin=()=>{if(!$('pick'))return;$('pick').textContent='🎡 '+l[Math.random()*l.length|0];if(++n<15)setTimeout(spin,60+n*12);else burst($('pick'),['🎉','♥'])};spin()}
+ if(s.pet){const q=['Vishnu, you’ve got this!','Yashu loves you ♥','Food date soon? 🍜','Gym time, champ 💪','Drink some water, bujjulu 💧'];$('say').textContent=q[Math.random()*q.length|0];burst(b,['♥'])}
+ if(s.hug){burst(b,['🤗','♥','💕']);save('note'+Date.now(),{t:'note',d:today,by:$('me').value,x:'Sent you a big hug 🤗'})}
+ if(s.tick&&!items[s.tick])burst(b,['♥','✨','🌸']);
+ if(s.add)burst(b,['💌','♥']);
+ if(s.tick)save(s.tick,items[s.tick]?null:{t:'tick',d:today});
+ if(s.del){if(b.textContent==='✕')b.textContent='Delete?';else save(s.del,null)}
+ if(s.add){const t=s.add,o={t,d:today,by:$('me').value};
+  if(t==='photo'){const f=$('file').files[0];if(!f)return alertMsg('Choose a photo first.');try{o.img=await shrink(f)}catch(x){return alertMsg('That photo could not be read. Try a JPEG.')}o.x=$('cap').value}else o.x=$(t).value.trim();
+  if(t!=='photo'&&!o.x)return;
+  if(t==='save'){o.n=Number($('amt').value);if(!(o.n>0))return alertMsg('Enter an amount.')}
+  if(t==='letter'){o.open=$('open').value;if(!o.open)return alertMsg('Choose an opening date.')}
+  if(!ready)return save();
+  ['cap','amt','open',t].forEach(i=>{if($(i))$(i).value=''});save(t+Date.now(),o)}});
+function local(){db=null;try{items=JSON.parse(get('items'))||{}}catch(e){}ready=true;alertMsg('Saved on this device only.');draw()}
+draw();
+(()=>{let key=location.hash.slice(1)||get('key')||'',ver='',busy=false;
+ const call=(u,o={})=>fetch(u,{...o,headers:{'x-key':key,'content-type':'application/json'}});
+ const send=async(id,o)=>{const r=await call('/api/items/'+encodeURIComponent(id),o);if(!r.ok)throw Error(r.status)};
+ db={doc:p=>{const id=p.split('/')[1];return{set:o=>send(id,{method:'PUT',body:JSON.stringify(o)}),delete:()=>send(id,{method:'DELETE'})}}};
+ async function sync(){if(busy)return;busy=true;try{const r=await call('/api/items?v='+ver);
+  if(r.status===401){ready=false;key=prompt('Enter our secret code')||'';if(!key)alertMsg('Open the private link to sync.')}
+  else if(r.status===200){const j=await r.json();ver=j.v;items=j.items;ready=true;put('key',key);alertMsg('Synced on all devices ♥');draw()}
+  else if(r.status===204){ready=true;alertMsg('Synced on all devices ♥')}else throw 0}catch(e){alertMsg('Cannot reach the server, retrying…')}busy=false}
+ sync();setInterval(()=>{if(key&&!document.hidden)sync()},8000)})();
+</script>

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: vishnu-year
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: APP_CODE
+        sync: false
+      - key: DATABASE_URL
+        sync: false
