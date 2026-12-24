@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vishnu’s Year ♥</title>
+<title>Vishnu & Yashu · Our Year ♥</title>
 <meta name="theme-color" content="#FFF6EC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,24 +18,36 @@
   --ink:#561C24;
   --muted:#8C5860;
   --card:#FFFFFF;
+  --accent-bg:#FCE3C8;
+  --accent-soft:#FFEFE0;
   --line:rgba(109,41,50,.11);
   --shadow:0 10px 28px rgba(86,28,36,.08);
-  --shadow-lg:0 18px 46px rgba(86,28,36,.16);
+  --shadow-lg:0 18px 48px rgba(86,28,36,.16);
   --radius:22px;
+}
+body.u-yashu{
+  --cream:#FFF5F6;
+  --accent-bg:#FBC4C6;
+  --accent-soft:#FDE8EA;
+}
+body.u-vishnu{
+  --cream:#FFF6EC;
+  --accent-bg:#FCE3C8;
+  --accent-soft:#FFEFE0;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);font:15.5px/1.5 'Nunito',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body{
   background-image:
-    radial-gradient(circle at 12% 4%, rgba(251,196,198,.32), transparent 36%),
-    radial-gradient(circle at 88% 12%, rgba(252,227,200,.55), transparent 40%),
-    radial-gradient(circle at 50% 96%, rgba(243,181,160,.22), transparent 44%);
+    radial-gradient(circle at 12% 4%, rgba(251,196,198,.34), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(252,227,200,.52), transparent 42%),
+    radial-gradient(circle at 50% 96%, rgba(243,181,160,.24), transparent 46%);
   min-height:100dvh;
-  padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));
+  padding:env(safe-area-inset-top) 0 calc(86px + env(safe-area-inset-bottom));
 }
+body.logged-out{padding-bottom:24px}
 .hand{font-family:'Caveat',Georgia,cursive;font-weight:600;letter-spacing:.01em}
 h1,h2,h3,p{margin:0}
-a{color:var(--wine)}
 button,input,textarea,select{
   font:inherit;color:var(--ink);
   border-radius:14px;border:1.5px solid var(--blush);
@@ -46,40 +58,92 @@ input:focus,textarea:focus,select:focus,button:focus-visible{
   outline:none;border-color:var(--wine);box-shadow:0 0 0 3px rgba(251,196,198,.65);
 }
 input,textarea,select{width:100%}
-textarea{resize:vertical;min-height:84px}
+textarea{resize:vertical;min-height:80px}
 button{
   min-height:42px;font-weight:700;cursor:pointer;
-  background:var(--peach);border-color:transparent;
+  background:var(--accent-bg);border-color:transparent;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
 }
 button:hover{filter:brightness(.98)}
 button:active{transform:scale(.95)}
 button.primary{background:var(--wine);color:#FFF6EC}
 button.soft{background:var(--blush);color:var(--ink)}
+button.peach-btn{background:var(--peach);color:var(--ink)}
 button.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
 button.danger{background:#fde6e7;color:#8a1c2b;border:1px solid rgba(138,28,43,.2)}
 button.sm{min-height:34px;padding:6px 10px;font-size:13px;border-radius:11px}
 button.pill{border-radius:999px;min-height:34px;padding:5px 12px;font-size:13px;background:#fff;border:1.5px solid var(--line)}
 button.pill.on{background:var(--wine);color:#FFF6EC;border-color:var(--wine)}
-.wrap{max-width:560px;margin:0 auto;padding:14px 14px 20px}
-header.top{
-  display:flex;flex-direction:column;gap:10px;margin-bottom:12px;
+button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Login Screen */
+#login{
+  min-height:100dvh;display:flex;align-items:center;justify-content:center;
+  padding:28px 16px;
 }
+.login-shell{
+  width:100%;max-width:680px;text-align:center;
+}
+.login-hero{
+  margin-bottom:24px;
+}
+.login-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.85);border:1px solid var(--line);
+  padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:800;
+  color:var(--wine);letter-spacing:.04em;box-shadow:var(--shadow);
+}
+.login-title{
+  font-size:48px;line-height:1.05;color:var(--wine);margin-top:12px;
+}
+.login-sub{color:var(--muted);font-size:15px;margin-top:6px;font-weight:600}
+.profile-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 18px;
+}
+.profile-card{
+  flex-direction:column;gap:8px;padding:24px 16px;border-radius:26px;
+  background:#fff;border:2px solid var(--line);box-shadow:var(--shadow);
+  text-align:center;min-height:215px;position:relative;overflow:hidden;
+}
+.profile-card.vishnu{background:linear-gradient(160deg,#FFFFFF 0%,#FCE3C8 145%)}
+.profile-card.yashu{background:linear-gradient(160deg,#FFFFFF 0%,#FBC4C6 145%)}
+.profile-card:hover{border-color:var(--wine);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.profile-avatar{
+  width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:38px;background:#FFF6EC;border:2px solid rgba(109,41,50,.12);
+  box-shadow:0 8px 18px rgba(86,28,36,.1);
+}
+.profile-name{font-size:21px;font-weight:800;color:var(--ink);line-height:1.1}
+.profile-role{font-size:13px;color:var(--muted);font-weight:600;line-height:1.3}
+.profile-enter{
+  margin-top:4px;font-size:12.5px;font-weight:800;color:var(--wine);
+  background:rgba(255,255,255,.78);padding:4px 12px;border-radius:999px;border:1px solid var(--line);
+}
+.login-foot{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  margin-top:10px;font-size:13px;color:var(--muted);
+}
+@media(max-width:480px){
+  .profile-grid{grid-template-columns:1fr}
+  .profile-card{min-height:150px;flex-direction:row;text-align:left;padding:18px;gap:14px}
+  .profile-info{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+  .login-title{font-size:40px}
+}
+
+/* Main App */
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 22px}
+header.top{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:8px}
-.brand h1{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.brand{display:flex;align-items:center;gap:9px}
+.brand h1{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
 .brand .sub{font-size:12.5px;color:var(--muted);font-weight:600}
-.pet{font-size:28px;background:none;border:0;min-height:36px;padding:2px;line-height:1}
-.pet:active,.pet.hop{animation:hop .45s ease}
+.pet{font-size:30px;background:#fff;border:1.5px solid var(--line);border-radius:50%;width:46px;height:46px;padding:0;box-shadow:var(--shadow)}
+.pet.hop{animation:hop .45s ease}
 @keyframes hop{50%{transform:translateY(-8px) rotate(-6deg)}}
 .controls-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.who{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px 3px 12px;box-shadow:var(--shadow)}
-.who span{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
-.who select{border:0;padding:4px 2px;font-weight:800;background:transparent;width:auto;min-height:30px;color:var(--wine)}
-.who select:focus{box-shadow:none}
 .sync-pill{
-  font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;
-  background:rgba(255,255,255,.88);border:1.5px solid var(--line);color:var(--muted);
+  font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;
+  background:rgba(255,255,255,.9);border:1.5px solid var(--line);color:var(--muted);
   display:inline-flex;align-items:center;gap:6px;
 }
 .sync-pill.ok{color:var(--wine);border-color:rgba(243,181,160,.7)}
@@ -87,12 +151,12 @@ header.top{
 .dot{width:8px;height:8px;border-radius:50%;background:var(--rose);display:inline-block}
 .sync-pill.ok .dot{background:#5c9e76}
 .sync-pill.err .dot{background:#b92b3d}
-.say-bar{font-size:13.5px;color:var(--wine);background:rgba(252,227,200,.55);padding:7px 12px;border-radius:14px;border:1px solid var(--line)}
+.say-bar{font-size:13.5px;color:var(--wine);background:rgba(252,227,200,.6);padding:8px 13px;border-radius:14px;border:1px solid var(--line);margin-bottom:10px}
 
 /* Navigation */
 nav.tabs{
   position:fixed;bottom:0;left:0;right:0;z-index:30;
-  background:rgba(255,250,244,.95);backdrop-filter:blur(12px);
+  background:rgba(255,250,246,.95);backdrop-filter:blur(12px);
   border-top:1px solid var(--line);
   display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
   padding:7px 10px calc(8px + env(safe-area-inset-bottom));
@@ -102,33 +166,33 @@ nav.tabs button{
   background:transparent;border:0;color:var(--muted);font-size:12px;font-weight:700;border-radius:14px;
 }
 nav.tabs button .ic{font-size:19px;line-height:1}
-nav.tabs button.on{background:var(--blush);color:var(--ink)}
+nav.tabs button.on{background:var(--accent-bg);color:var(--ink)}
 
-/* Cards & grids */
+/* Cards & Grids */
 .stack{display:flex;flex-direction:column;gap:14px}
 .card{
   background:var(--card);border-radius:var(--radius);padding:16px;
   box-shadow:var(--shadow);border:1px solid var(--line);
 }
+.card.hero{background:linear-gradient(155deg,var(--accent-bg) 0%,var(--accent-soft) 100%)}
 .card.peach{background:linear-gradient(155deg,#FCE3C8 0%,#FFEFE0 100%)}
-.card.blush{background:linear-gradient(155deg,#FBC4C6 0%,#FDE4E5 100%)}
+.card.blush{background:linear-gradient(155deg,#FBC4C6 0%,#FDE8EA 100%)}
 .card.wine{background:linear-gradient(150deg,#6D2932 0%,#561C24 100%);color:#FFF6EC;border-color:transparent}
-.card.wine .muted,.card.wine h2,.card.wine .hand{color:#FFF6EC}
-.card.wine button.ghost{background:rgba(255,246,236,.14);color:#FFF6EC;border-color:rgba(255,246,236,.28)}
+.card.wine .muted,.card.wine h2,.card.wine .hand,.card.wine .tiny{color:#FFF6EC}
+.card.wine button.ghost{background:rgba(255,246,236,.15);color:#FFF6EC;border-color:rgba(255,246,236,.3)}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .card-h h2{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
 .muted{color:var(--muted);font-size:13.5px}
 .tiny{font-size:12px;color:var(--muted)}
 .empty{
-  text-align:center;padding:18px 12px;border-radius:16px;
-  background:rgba(255,246,236,.75);border:1.5px dashed rgba(243,181,160,.75);
-  color:var(--muted);font-size:14px;
+  text-align:center;padding:16px 12px;border-radius:16px;
+  background:rgba(255,246,236,.75);border:1.5px dashed rgba(243,181,160,.8);
+  color:var(--muted);font-size:13.5px;
 }
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row.nowrap{flex-wrap:nowrap}
 .row.between{justify-content:space-between}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .badge{
   display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
   padding:3px 9px;border-radius:999px;background:var(--peach);color:var(--ink);
@@ -138,6 +202,17 @@ nav.tabs button.on{background:var(--blush);color:var(--ink)}
 .badge.rain{background:#e4eef7;color:#2e4a66}
 .badge.sun{background:#fff0c8;color:#724e10}
 .badge.exam{background:#ece3f5;color:#4f356c}
+.badge.ok{background:#e3f3ea;color:#2b6445}
+
+/* Partner Peek & Ping */
+.peek-card{
+  background:rgba(255,255,255,.86);border:1.5px solid var(--line);border-radius:18px;
+  padding:12px 13px;display:flex;flex-direction:column;gap:8px;
+}
+.peek-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.peek-stat{background:var(--cream);border-radius:12px;padding:7px 4px;border:1px solid var(--line)}
+.peek-stat .pv{font-size:16px;font-weight:800;color:var(--wine);line-height:1.15}
+.peek-stat .pl{font-size:10.5px;color:var(--muted);font-weight:700}
 
 /* Ring & habits */
 .ring-wrap{display:flex;align-items:center;gap:16px}
@@ -149,20 +224,20 @@ nav.tabs button.on{background:var(--blush);color:var(--ink)}
 .habit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .habit-btn{
   flex-direction:column;gap:4px;padding:12px 8px;border-radius:16px;
-  background:#FFF9F3;border:1.5px solid var(--line);min-height:76px;text-align:center;
+  background:#FFF9F5;border:1.5px solid var(--line);min-height:74px;text-align:center;
 }
 .habit-btn .hi{font-size:22px;line-height:1}
 .habit-btn .hn{font-size:13px;font-weight:700;line-height:1.2}
 .habit-btn.done{background:var(--wine);color:#FFF6EC;border-color:var(--wine)}
 .strip{display:flex;gap:6px;flex-wrap:wrap}
-.strip button{flex:1;min-width:38px;min-height:42px;padding:4px;font-size:20px;background:#FFF9F3;border:1.5px solid var(--line)}
+.strip button{flex:1;min-width:38px;min-height:42px;padding:4px;font-size:20px;background:#FFF9F5;border:1.5px solid var(--line)}
 .strip button.on{background:var(--blush);border-color:var(--wine);box-shadow:0 0 0 2px rgba(109,41,50,.15)}
 
 /* Forms & disclosure */
 details{margin-top:10px}
 details>summary{
   list-style:none;cursor:pointer;font-weight:700;font-size:14px;color:var(--wine);
-  padding:9px 12px;border-radius:13px;background:#FFF6EC;border:1px solid var(--line);
+  padding:9px 12px;border-radius:13px;background:var(--cream);border:1px solid var(--line);
   display:flex;align-items:center;justify-content:space-between;
 }
 details>summary::-webkit-details-marker{display:none}
@@ -179,7 +254,7 @@ details[open]>summary{margin-bottom:8px}
 .photo-card .cap{padding:10px 11px;display:flex;flex-direction:column;gap:4px}
 .vb-box{
   position:relative;border-radius:18px;overflow:hidden;border:1.5px dashed rgba(243,181,160,.9);
-  background:#FFF9F3;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#FFF9F5;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;
 }
 .vb-box img{width:100%;max-height:360px;object-fit:cover;display:block}
 .vb-empty{padding:22px 16px;text-align:center;color:var(--muted)}
@@ -187,16 +262,15 @@ details[open]>summary{margin-bottom:8px}
 /* Lists & items */
 .item-row{
   display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
-  padding:10px 12px;border-radius:14px;background:#FFF9F3;border:1px solid var(--line);
+  padding:10px 12px;border-radius:14px;background:#FFF9F5;border:1px solid var(--line);
 }
-.item-row.done-row{background:rgba(251,196,198,.22);border-color:rgba(243,181,160,.7)}
 .az-item{
   display:flex;flex-direction:column;gap:6px;
-  padding:12px;border-radius:16px;background:#FFF9F3;border:1px solid var(--line);
+  padding:12px;border-radius:16px;background:#FFF9F5;border:1px solid var(--line);
 }
 .az-item.done{background:linear-gradient(135deg,rgba(251,196,198,.32),rgba(252,227,200,.35));border-color:var(--rose)}
 .goal-card{
-  padding:13px;border-radius:18px;background:#FFF9F3;border:1px solid var(--line);
+  padding:13px;border-radius:18px;background:#FFF9F5;border:1px solid var(--line);
   display:flex;flex-direction:column;gap:8px;
 }
 .rank-num{
@@ -210,13 +284,17 @@ details[open]>summary{margin-bottom:8px}
 .step-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--wine);margin:0;flex-shrink:0}
 .step-done{text-decoration:line-through;color:var(--muted)}
 .note-card{
-  background:linear-gradient(155deg,#FFF9F3,#FCE3C8 140%);
+  background:linear-gradient(155deg,#FFF9F5,#FCE3C8 145%);
   border:1px solid var(--line);border-radius:18px;padding:13px 14px;
+}
+.jar-card{
+  background:linear-gradient(155deg,#FFF9F5,#FDE8EA 140%);
+  border:1.5px solid rgba(251,196,198,.85);border-radius:18px;padding:14px;text-align:center;
 }
 .note-text{font-family:'Caveat',Georgia,cursive;font-size:23px;line-height:1.25;color:var(--ink)}
 .letter-card{
   padding:14px;border-radius:18px;border:1.5px solid var(--blush);
-  background:linear-gradient(155deg,#FFF9F3,#FDECEE);
+  background:linear-gradient(155deg,#FFF9F5,#FDECEE);
 }
 .audio-box audio{width:100%;height:40px;margin-top:6px}
 .nudge-banner{
@@ -225,7 +303,7 @@ details[open]>summary{margin-bottom:8px}
   padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.stat-box{background:#FFF9F3;border:1px solid var(--line);border-radius:16px;padding:11px 12px;text-align:center}
+.stat-box{background:#FFF9F5;border:1px solid var(--line);border-radius:16px;padding:11px 12px;text-align:center}
 .stat-box .big{font-size:24px;font-weight:800;color:var(--wine);line-height:1.15}
 .stat-box .lbl{font-size:12px;color:var(--muted);font-weight:700}
 
@@ -261,7 +339,6 @@ details[open]>summary{margin-bottom:8px}
 @keyframes reveal{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:65}
 
-/* Floating hearts FX */
 .fx{position:fixed;pointer-events:none;font-size:22px;z-index:70;animation:floatUp 1.15s ease-out forwards}
 @keyframes floatUp{
   0%{opacity:1;transform:translate(0,0) scale(.85)}
@@ -275,7 +352,7 @@ details[open]>summary{margin-bottom:8px}
 /* Laptop / Desktop Layout */
 @media (min-width:900px){
   body{padding-bottom:36px}
-  .wrap{max-width:960px;padding:22px 24px 40px}
+  .wrap{max-width:980px;padding:22px 24px 40px}
   header.top{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
   nav.tabs{
     position:sticky;top:12px;bottom:auto;border-top:0;border:1px solid var(--line);
@@ -294,10 +371,47 @@ details[open]>summary{margin-bottom:8px}
 }
 </style>
 </head>
-<body>
+<body class="logged-out">
 
 <canvas id="confetti" hidden></canvas>
 
+<!-- LOGIN / SEPARATE INTERFACE PICKER -->
+<section id="login" aria-label="Choose your space">
+  <div class="login-shell">
+    <div class="login-hero">
+      <div class="login-tag">✨ 25 Dec 2026 – 24 Dec 2027 · Chennai</div>
+      <h1 class="hand login-title">Our Little Year Together</h1>
+      <p class="login-sub">Choose your space — each side is made just for you, synced live across both phones ♥</p>
+    </div>
+
+    <div class="profile-grid">
+      <button class="profile-card vishnu" data-login="Vishnu" aria-label="Enter Vishnu's space">
+        <div class="profile-avatar">🐻</div>
+        <div class="profile-info">
+          <div class="profile-name">Vishnu</div>
+          <div class="profile-role">Birthday boy’s home · habits, placement prep, notes from Yashu</div>
+          <span class="profile-enter">Open my space →</span>
+        </div>
+      </button>
+
+      <button class="profile-card yashu" data-login="Yashu" aria-label="Enter Yashu's space">
+        <div class="profile-avatar">🐰</div>
+        <div class="profile-info">
+          <div class="profile-name">Yashu</div>
+          <div class="profile-role">Your care & gift hub · live peek at Vishnu’s day, love notes & nudges</div>
+          <span class="profile-enter">Open my space →</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="login-foot">
+      <span id="login-sync" class="sync-pill"><span class="dot"></span>Connecting…</span>
+      <span>Tap once to enter · switch anytime inside</span>
+    </div>
+  </div>
+</section>
+
+<!-- BIRTHDAY POPUP (Vishnu's gift reveal) -->
 <div id="bday" hidden role="dialog" aria-modal="true" aria-label="Birthday letter for Vishnu">
   <div class="bday-card">
     <div style="font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em;text-transform:uppercase">25 December 2026 · Birthday Gift</div>
@@ -317,24 +431,19 @@ details[open]>summary{margin-bottom:8px}
   </div>
 </div>
 
-<div class="wrap">
+<!-- APP SHELL -->
+<div id="app" class="wrap" hidden>
   <header class="top">
     <div class="brand">
       <button class="pet" id="pet-btn" aria-label="Sweet reminder">🐻</button>
       <div>
-        <h1>Vishnu’s Year</h1>
-        <div class="sub">25 Dec 2026 – 24 Dec 2027 · Chennai ♥</div>
+        <h1 id="hdr-title">Vishnu’s Space</h1>
+        <div class="sub" id="hdr-sub">25 Dec 2026 – 24 Dec 2027 · Chennai ♥</div>
       </div>
     </div>
     <div class="controls-row">
-      <label class="who" aria-label="Who is using the app">
-        <span>I am</span>
-        <select id="me">
-          <option value="Vishnu">Vishnu</option>
-          <option value="Yashu">Yashu</option>
-        </select>
-      </label>
       <span id="sync" class="sync-pill" role="status"><span class="dot"></span>Connecting…</span>
+      <button id="logout-btn" class="sm ghost" aria-label="Switch profile">↩ Switch</button>
     </div>
   </header>
 
@@ -353,14 +462,15 @@ details[open]>summary{margin-bottom:8px}
 const $=id=>document.getElementById(id);
 const getLS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const setLS=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const delLS=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parseISO=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const addDays=(s,n)=>{const d=parseISO(s);d.setDate(d.getDate()+n);return iso(d)};
 const daysBetween=(a,b)=>Math.round((parseISO(a)-parseISO(b))/864e5);
-const fmtDate=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return s||'';const d=parseISO(s);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
-const fmtShort=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return s||'';const d=parseISO(s);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
+const fmtDate=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return s||'';return parseISO(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+const fmtShort=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return s||'';return parseISO(s).toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
 const today=iso(new Date());
 const uid=p=>`${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,6)}`;
 const validImg=u=>typeof u==='string'&&/^data:image\/(jpeg|jpg|png|webp);base64,[\w+/=]+$/i.test(u);
@@ -370,7 +480,6 @@ const YEAR_START='2026-12-25';
 const YEAR_END='2027-12-24';
 const AZ_START='2026-12-26';
 
-// ---------- Chennai A-Z Alternate Saturday Dates (26 Dec 2026 -> 11 Dec 2027) ----------
 // i=0 => 26 Dec 2026 (V: Vision board), i=21 => 16 Oct 2027 (A: Art at Cholamandal)
 const AZ_DATES=[
   ['V','Vision board afternoon','Cozy paper collage + 2027 dreams over filter coffee','either'],
@@ -447,32 +556,50 @@ const EXAM_IDEAS=[
   'Send one calm song to unwind after studying',
 ];
 
-const DEFAULT_HABITS=[
-  {id:'eat',icon:'🥗',name:'Eat mindfully'},
-  {id:'move',icon:'💪',name:'Workout / walk'},
-  {id:'study',icon:'📚',name:'Study / prep'},
-  {id:'sleep',icon:'😴',name:'Sleep on time'},
-];
+const DEFAULT_HABITS={
+  Vishnu:[
+    {id:'eat',icon:'🥗',name:'Eat mindfully'},
+    {id:'move',icon:'🏋️',name:'Gym / walk'},
+    {id:'study',icon:'💻',name:'Placement prep'},
+    {id:'sleep',icon:'😴',name:'Sleep on time'},
+  ],
+  Yashu:[
+    {id:'eat',icon:'🥗',name:'Eat mindfully'},
+    {id:'move',icon:'🚶‍♀️',name:'Walk / stretch'},
+    {id:'study',icon:'📚',name:'Study / project'},
+    {id:'sleep',icon:'😴',name:'Sleep on time'},
+  ]
+};
 
 const SAVINGS_CATS=['SIP','FD','Emergency','Trip','Gold','Other'];
-const SWEET_LINES=[
-  'Vishnu, you’re building something wonderful one day at a time ♥',
-  'One rep, one chapter, one calm breath at a time.',
-  'Yashu is always cheering loudest for you ♥',
-  'Drink some water & drop your shoulders, bujjulu.',
-  'Tiny wins today = big 2027 memories.',
-];
+const PREP_STAGES=['Prep','Applied','Interview','Offer'];
+const SWEET_LINES={
+  Vishnu:[
+    'Vishnu, you’re building your future one calm day at a time ♥',
+    'One rep, one problem, one chapter — Yashu is proud of you!',
+    'Drink some water & drop your shoulders, bujjulu.',
+    'June offer energy starts right here ✨',
+  ],
+  Yashu:[
+    'Thank you for making Vishnu’s year so warm and unforgettable ♥',
+    'You’re doing amazing too — take a deep breath & hydrate!',
+    'Tiny daily notes mean the world to him ✨',
+    'Don’t forget your own wins today, Yashu!',
+  ]
+};
 
 // ---------- State ----------
+let currentUser=getLS('auth_user');
+if(currentUser!=='Vishnu'&&currentUser!=='Yashu')currentUser='';
 let items={};
 let tab='Today';
-let dateView=(today>=YEAR_START && today<=YEAR_END)?today:YEAR_START;
-let dateFilter='all'; // all | sun | rain | exam
+let dateView=(today>=YEAR_START&&today<=YEAR_END)?today:YEAR_START;
+let dateFilter='all';
 let savingCount=0;
 let syncing=false;
 let ver='';
 let ready=false;
-let lastSay='';
+let jarPick=null;
 let recorder=null;
 let recChunks=[];
 let recBlobUrl='';
@@ -528,38 +655,26 @@ function runConfetti(){
 }
 
 function say(msg){
-  lastSay=msg;
   const el=$('say');
-  if(el){el.textContent=msg;el.hidden=!msg}
+  if(!el)return;
+  el.textContent=msg;
+  el.hidden=!msg;
 }
 
 // ---------- Calendar (.ics) export ----------
 function downloadICS({title,date,time='20:30',durationMin=30,desc='',daily=false}){
-  const dt=String(date||today).replace(/-/g,'');
   const [hh,mm]=String(time||'20:30').split(':').map(n=>Number(n)||0);
   const start=new Date(parseISO(date||today));start.setHours(hh,mm,0,0);
   const end=new Date(start.getTime()+durationMin*60000);
   const f=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
   const clean=s=>String(s||'').replace(/[\r\n]+/g,'\\n').replace(/[,;]/g,'\\$&');
   const lines=[
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//VishnuYear//EN',
-    'BEGIN:VEVENT',
-    `UID:${uid('evt')}@vishnu-year`,
-    `DTSTAMP:${f(new Date())}`,
-    `DTSTART:${f(start)}`,
-    `DTEND:${f(end)}`,
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//VishnuYashu//EN','BEGIN:VEVENT',
+    `UID:${uid('evt')}@vishnu-year`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(start)}`,`DTEND:${f(end)}`,
     ...(daily?['RRULE:FREQ=DAILY;COUNT=365']:[]),
-    `SUMMARY:${clean(title)}`,
-    `DESCRIPTION:${clean(desc)}`,
-    'BEGIN:VALARM',
-    'TRIGGER:-PT10M',
-    'ACTION:DISPLAY',
-    `DESCRIPTION:${clean(title)}`,
-    'END:VALARM',
-    'END:VEVENT',
-    'END:VCALENDAR'
+    `SUMMARY:${clean(title)}`,`DESCRIPTION:${clean(desc)}`,
+    'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY',`DESCRIPTION:${clean(title)}`,'END:VALARM',
+    'END:VEVENT','END:VCALENDAR'
   ].join('\r\n');
   const blob=new Blob([lines],{type:'text/calendar;charset=utf-8'});
   const a=document.createElement('a');
@@ -589,12 +704,13 @@ function compressImage(file,maxDim=720,quality=.72){
   });
 }
 
-// ---------- API & Sync (Zero APP_CODE required) ----------
+// ---------- API & Sync ----------
 function setSync(text,cls=''){
-  const el=$('sync');
-  if(!el)return;
-  el.className='sync-pill'+(cls?' '+cls:'');
-  el.innerHTML=`<span class="dot"></span>${esc(text)}`;
+  ['sync','login-sync'].forEach(id=>{
+    const el=$(id);if(!el)return;
+    el.className='sync-pill'+(cls?' '+cls:'');
+    el.innerHTML=`<span class="dot"></span>${esc(text)}`;
+  });
 }
 
 async function sync(force=false){
@@ -608,25 +724,21 @@ async function sync(force=false){
       items=j.items||{};
       ready=true;
       setSync('Synced ♥','ok');
-      draw();
+      if(currentUser)draw();
     }else if(r.status===204){
       ready=true;
       setSync('Synced ♥','ok');
-    }else{
-      throw Error(String(r.status));
-    }
+    }else throw Error(String(r.status));
   }catch(e){
     setSync('Offline — retrying…','err');
-  }finally{
-    syncing=false;
-  }
+  }finally{syncing=false}
 }
 
 async function save(id,obj){
   const had=Object.prototype.hasOwnProperty.call(items,id);
   const prev=items[id];
   if(obj)items[id]=obj;else delete items[id];
-  draw();
+  if(currentUser)draw();
   savingCount++;
   setSync('Saving…');
   try{
@@ -644,14 +756,49 @@ async function save(id,obj){
     if(had)items[id]=prev;else delete items[id];
     const m=String(e&&e.message||'');
     setSync(m==='413'?'Too large — try a smaller file':'Save failed'+(m?' ('+m+')':''),'err');
-    draw();
-  }finally{
-    savingCount--;
+    if(currentUser)draw();
+  }finally{savingCount--}
+}
+
+// ---------- Auth / Separate Interfaces ----------
+function applyUserChrome(){
+  document.body.classList.remove('logged-out','u-vishnu','u-yashu');
+  if(!currentUser){
+    document.body.classList.add('logged-out');
+    $('login').hidden=false;
+    $('app').hidden=true;
+    return;
   }
+  document.body.classList.add(currentUser==='Vishnu'?'u-vishnu':'u-yashu');
+  $('login').hidden=true;
+  $('app').hidden=false;
+  const isV=currentUser==='Vishnu';
+  $('pet-btn').textContent=isV?'🐻':'🐰';
+  $('hdr-title').textContent=isV?'Vishnu’s Space':'Yashu’s Space';
+  $('hdr-sub').textContent=isV?'Your 2027 · habits, prep & gifts from Yashu':'Care hub · live peek at Vishnu’s day & sweet notes';
+}
+
+function loginAs(user){
+  currentUser=user;
+  setLS('auth_user',user);
+  setLS('me',user);
+  tab='Today';
+  say('');
+  applyUserChrome();
+  draw();
+  // Birthday sealed letter reveals automatically ONLY for Vishnu (one-time)
+  if(user==='Vishnu'&&!getLS('bday_seen_vishnu_2026'))showBday();
+}
+
+function logout(){
+  currentUser='';
+  delLS('auth_user');
+  applyUserChrome();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 // ---------- Data Helpers ----------
-const me=()=>$('me').value||'Vishnu';
+const me=()=>currentUser||'Vishnu';
 const other=()=>me()==='Vishnu'?'Yashu':'Vishnu';
 const entriesOf=t=>Object.entries(items).filter(([,o])=>o&&o.t===t);
 const listSorted=t=>entriesOf(t).sort((a,b)=>(b[1].d||'').localeCompare(a[1].d||'')||(b[0]||'').localeCompare(a[0]||''));
@@ -684,9 +831,11 @@ function tagBadge(tag){
   return '<span class="badge">✨ Anytime</span>';
 }
 
-function getAllHabits(){
-  const custom=entriesOf('habit').map(([id,o])=>({id,icon:'⭐',name:o.x||'Habit',custom:true}));
-  return [...DEFAULT_HABITS,...custom];
+function getHabitsFor(person){
+  const base=DEFAULT_HABITS[person]||DEFAULT_HABITS.Vishnu;
+  const custom=entriesOf('habit').filter(([,o])=>!o.owner||o.owner===person||o.owner==='Both')
+    .map(([id,o])=>({id,icon:'⭐',name:o.x||'Habit',custom:true}));
+  return [...base,...custom];
 }
 
 function getStreak(person){
@@ -706,6 +855,32 @@ function getCountdownDate(key,def){
   return (it&&it.open&&/^\d{4}-\d{2}-\d{2}$/.test(it.open))?it.open:def;
 }
 
+function partnerPeekHTML(target){
+  const habits=getHabitsFor(target);
+  const done=habits.filter(h=>items[`h-${today}-${target}-${h.id}`]).length;
+  const pct=habits.length?Math.round((done/habits.length)*100):0;
+  const streak=getStreak(target);
+  const mood=items[`mood-${today}-${target}`]?.x||'—';
+  const water=Number(items[`water-${today}-${target}`]?.n)||0;
+  const pingsToday=entriesOf('ping').filter(([,p])=>p.d===today&&p.to===me()).length;
+  const latestLearn=listSorted('learn').find(([,l])=>l.by===target)?.[1];
+  return `
+    <div class="peek-card">
+      <div class="row between">
+        <strong style="font-size:14px">${target==='Vishnu'?'🐻':'🐰'} ${target}’s day right now</strong>
+        <button class="sm soft" data-ping="${target}">💓 Thinking of you</button>
+      </div>
+      <div class="peek-stats">
+        <div class="peek-stat"><div class="pv">${pct}%</div><div class="pl">Habits</div></div>
+        <div class="peek-stat"><div class="pv">${streak}d</div><div class="pl">Streak</div></div>
+        <div class="peek-stat"><div class="pv">${esc(mood)}</div><div class="pl">Mood</div></div>
+        <div class="peek-stat"><div class="pv">${water}/8</div><div class="pl">Water</div></div>
+      </div>
+      ${latestLearn?`<div class="tiny">Latest learning: <strong>${esc(latestLearn.x)}</strong> (${fmtShort(latestLearn.d)})</div>`:`<div class="tiny">No learning log from ${target} yet today.</div>`}
+      ${pingsToday?`<div class="tiny" style="color:var(--wine);font-weight:700">💓 ${target} sent you ${pingsToday} “thinking of you” tap${pingsToday===1?'':'s'} today!</div>`:''}
+    </div>`;
+}
+
 function buildSavingsCharts(saves){
   if(!saves.length)return '';
   const asc=[...saves].sort((a,b)=>(a[1].d||'').localeCompare(b[1].d||''));
@@ -714,11 +889,11 @@ function buildSavingsCharts(saves){
   const maxV=Math.max(1,...pts.map(p=>p.v));
   const W=340,H=130,PL=44,PR=12,PT=14,PB=24;
   const iw=W-PL-PR,ih=H-PT-PB;
-  const coords=pts.map((p,i)=>{
-    const x=pts.length===1?PL+iw/2:PL+(i/(pts.length-1))*iw;
-    const y=PT+ih-(p.v/maxV)*ih;
-    return {x,y,d:p.d,v:p.v};
-  });
+  const coords=pts.map((p,i)=>({
+    x:pts.length===1?PL+iw/2:PL+(i/(pts.length-1))*iw,
+    y:PT+ih-(p.v/maxV)*ih,
+    d:p.d,v:p.v
+  }));
   const line=coords.map((c,i)=>`${i?'L':'M'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
   const area=coords.length>1?`${line} L${coords[coords.length-1].x.toFixed(1)},${PT+ih} L${coords[0].x.toFixed(1)},${PT+ih} Z`:'';
   const catMap={};
@@ -752,57 +927,80 @@ function buildSavingsCharts(saves){
 // ---------- Views ----------
 const V={
   Today(){
-    const p=me(),o=other();
+    const p=me(),o=other(),isV=p==='Vishnu';
     const hr=new Date().getHours();
     const greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
-    const habits=getAllHabits();
+    const habits=getHabitsFor(p);
     const doneCount=habits.filter(h=>items[`h-${today}-${p}-${h.id}`]).length;
     const pct=habits.length?Math.round((doneCount/habits.length)*100):0;
     const R=42,C=2*Math.PI*R,off=C*(1-pct/100);
     const streak=getStreak(p);
     const mood=items[`mood-${today}-${p}`]?.x||'';
     const water=Number(items[`water-${today}-${p}`]?.n)||0;
-    const notesFromOther=listSorted('note').filter(([,n])=>n.by===o);
-    const latestNote=notesFromOther[0]?.[1];
+    const latestFromOther=listSorted('note').find(([,n])=>n.by===o)?.[1];
     const logs=listSorted('learn').filter(([,l])=>!l.by||l.by===p);
-    const todayLogs=logs.filter(([,l])=>l.d===today);
-    const totalMinsToday=todayLogs.reduce((a,[,l])=>a+(Number(l.min)||0),0);
+    const totalMinsToday=logs.filter(([,l])=>l.d===today).reduce((a,[,l])=>a+(Number(l.min)||0),0);
     const todayPhotos=listSorted('photo').filter(([,ph])=>ph.d===today);
     const nudges=listSorted('nudge').filter(([,n])=>n.to===p&&!n.done);
     const idea=getDailyIdea(today);
+    const jarItems=listSorted('jar');
 
-    const nudgeHTML=nudges.length?nudges.slice(0,2).map(([id,n])=>`
+    const nudgeHTML=nudges.slice(0,2).map(([id,n])=>`
       <div class="nudge-banner">
         <div style="font-size:13.5px"><strong>💌 Reminder from ${esc(n.by||o)}:</strong> ${esc(n.x)}</div>
         <button class="sm primary" data-nudge-done="${esc(id)}">Done ♥</button>
-      </div>`).join(''):'';
+      </div>`).join('');
+
+    // Yashu gets a dedicated quick-composer right on her Today home screen!
+    const yashuComposer=!isV?`
+      <section class="card blush">
+        <div class="card-h">
+          <h2>Yashu’s Sweet Corner for Vishnu</h2>
+          <span class="badge wine">Quick send</span>
+        </div>
+        <div class="form-stack">
+          <textarea id="quick-love" rows="2" placeholder="Write a love note for Vishnu’s home screen…"></textarea>
+          <div class="row">
+            <button class="primary sm" data-add="quicklove">Send love note ♥</button>
+            <button class="sm ghost" data-quick-nudge="Drink water 💧">💧 Water nudge</button>
+            <button class="sm ghost" data-quick-nudge="Take a 10-min break 🌿">🌿 Break nudge</button>
+            <button class="sm ghost" data-quick-nudge="Solve 1 problem today 💻">💻 Prep nudge</button>
+          </div>
+        </div>
+      </section>`:'';
 
     return `<div class="stack">
       ${nudgeHTML}
-      <section class="card peach">
+
+      <section class="card hero">
         <div class="row between" style="align-items:flex-start">
           <div>
-            <h2 style="font-size:21px;font-weight:800">${greet}, ${esc(p)} ✨</h2>
+            <h2 style="font-size:21px;font-weight:800">${greet}, ${esc(p)} ${isV?'✨':'💕'}</h2>
             <div class="muted">${fmtDate(today)}${examMode()?' · 📚 Exam-Week Mode ON':''}</div>
           </div>
           <div class="row">
             <button class="sm ghost" data-hug="1">🤗 Hug</button>
-            <button class="sm ghost" data-bday="1">🎂 Letter</button>
+            <button class="sm ghost" data-bday="1">🎂 ${isV?'Birthday letter':'Preview card'}</button>
           </div>
         </div>
-        <div style="margin-top:12px;padding:12px 14px;background:rgba(255,255,255,.78);border-radius:16px;border:1px solid var(--line)">
+
+        <div style="margin-top:12px;padding:12px 14px;background:rgba(255,255,255,.82);border-radius:16px;border:1px solid var(--line)">
           <div class="tiny" style="font-weight:700;margin-bottom:3px">Latest love note from ${esc(o)}</div>
-          ${latestNote
-            ?`<div class="note-text">“${esc(latestNote.x)}”</div><div class="tiny" style="margin-top:4px">${fmtDate(latestNote.d)}</div>`
-            :`<div class="muted">No note from ${esc(o)} yet — send the first one in the Us tab!</div>`}
+          ${latestFromOther
+            ?`<div class="note-text">“${esc(latestFromOther.x)}”</div><div class="tiny" style="margin-top:4px">${fmtDate(latestFromOther.d)}</div>`
+            :`<div class="muted">No note from ${esc(o)} yet — leave the first one in Us!</div>`}
         </div>
+
+        <div style="margin-top:10px">${partnerPeekHTML(o)}</div>
       </section>
+
+      ${yashuComposer}
 
       <div class="cols-2">
         <div class="stack">
           <section class="card">
             <div class="card-h">
-              <h2>Habit & Routine Ring</h2>
+              <h2>${p}’s Habit & Routine Ring</h2>
               <span class="badge wine">🔥 ${streak} day${streak===1?'':'s'}</span>
             </div>
             <div class="ring-wrap">
@@ -815,8 +1013,8 @@ const V={
                 <div class="ring-center"><div class="pct">${pct}%</div><div class="lbl">${doneCount}/${habits.length}</div></div>
               </div>
               <div>
-                <div style="font-weight:800;font-size:15px">${doneCount===habits.length&&habits.length?'All wins ticked today! 🎉':doneCount?'Keep going, you’re doing great':'Start with one tiny win today'}</div>
-                <div class="muted" style="margin-top:2px">Real progress only — ticks sync across both phones.</div>
+                <div style="font-weight:800;font-size:15px">${doneCount===habits.length&&habits.length?'All wins ticked today! 🎉':doneCount?'Keep going, doing great':'Start with one tiny win'}</div>
+                <div class="muted" style="margin-top:2px">Separate ring for ${p} · synced live.</div>
                 <button class="sm pill" style="margin-top:8px" data-ics-daily="1">🔔 Daily 8:30 PM alert</button>
               </div>
             </div>
@@ -831,7 +1029,7 @@ const V={
               }).join('')}
             </div>
             <details id="dh">
-              <summary>＋ Customize habits <span>${habits.filter(h=>h.custom).length} custom</span></summary>
+              <summary>＋ Add a habit for ${p} <span>${habits.filter(h=>h.custom).length} custom</span></summary>
               <div class="form-stack">
                 <input id="new-habit" placeholder="e.g. Solve 2 DSA problems">
                 <button class="primary sm" data-add="habit">Add habit</button>
@@ -875,7 +1073,7 @@ const V={
 
           <section class="card">
             <div class="card-h">
-              <h2>Learning Log</h2>
+              <h2>${p}’s Learning Log</h2>
               <span class="badge">${totalMinsToday} min today</span>
             </div>
             <div class="form-stack">
@@ -892,16 +1090,16 @@ const V={
                     <div style="font-weight:700;font-size:14px">${esc(l.x)}</div>
                     <div class="tiny">${fmtDate(l.d)}${l.min?` · ${esc(l.min)} min`:''}</div>
                   </div>
-                  <button class="sm ghost" data-del="${esc(id)}" aria-label="Delete log">✕</button>
+                  <button class="sm ghost" data-del="${esc(id)}">✕</button>
                 </div>`).join('')
-                :`<div class="empty">Nothing logged yet — even 15 minutes of prep or project work counts!</div>`}
+                :`<div class="empty">Nothing logged yet — even 15 minutes counts!</div>`}
             </div>
           </section>
 
           <section class="card">
             <div class="card-h">
               <h2>Today’s Photo & Caption</h2>
-              <span class="tiny">Also saved in Dates</span>
+              <span class="tiny">Also in Dates</span>
             </div>
             ${todayPhotos.length?`<div class="grid2" style="margin-bottom:10px">${todayPhotos.map(([id,ph])=>`
               <div class="photo-card">
@@ -910,7 +1108,7 @@ const V={
                   <div style="font-size:13px;font-weight:700">${esc(ph.x||'Today’s moment')}</div>
                   <div class="row between"><span class="tiny">${esc(ph.by||'')}</span><button class="sm ghost" data-del="${esc(id)}">✕</button></div>
                 </div>
-              </div>`).join('')}</div>`:`<div class="empty" style="margin-bottom:10px">No photo for today yet — capture something small & sweet!</div>`}
+              </div>`).join('')}</div>`:`<div class="empty" style="margin-bottom:10px">No photo yet today — save one tiny moment!</div>`}
             <div class="form-stack">
               <input id="photo-file" type="file" accept="image/*" aria-label="Choose today's photo">
               <div class="row nowrap">
@@ -918,6 +1116,19 @@ const V={
                 <button class="primary sm" style="flex-shrink:0" data-add="photo">Save</button>
               </div>
             </div>
+          </section>
+
+          <section class="card">
+            <div class="card-h">
+              <h2>🏺 Happy Jar</h2>
+              <span class="badge rose">${jarItems.length} note${jarItems.length===1?'':'s'}</span>
+            </div>
+            ${jarPick?`<div class="jar-card" style="margin-bottom:8px"><div class="note-text">“${esc(jarPick.x)}”</div><div class="tiny" style="margin-top:4px">${esc(jarPick.by)} · ${fmtDate(jarPick.d)}</div></div>`:''}
+            <div class="row nowrap" style="margin-bottom:8px">
+              <input id="jar-in" placeholder="One tiny win or happy thing today…">
+              <button class="primary sm" style="flex-shrink:0" data-add="jar">Drop</button>
+            </div>
+            <button class="sm soft" style="width:100%" data-jar-pick="1" ${jarItems.length?'':'disabled'}>✨ Pull a random happy note</button>
           </section>
         </div>
       </div>
@@ -929,9 +1140,12 @@ const V={
     const selIdea=getDailyIdea(dateView);
     const doneKey='date-day-'+dateView;
     const allPhotos=listSorted('photo');
+    const azSpent=AZ_DATES.reduce((a,_,i)=>a+(Number(items['az-'+i]?.cost)||0),0);
+    const azDone=AZ_DATES.filter((_,i)=>items['az-'+i]).length;
     const azCards=AZ_DATES.map((a,i)=>{
       const ds=addDays(AZ_START,i*14);
-      return {idx:i,date:ds,letter:a[0],title:a[1],desc:a[2],tag:a[3],done:Boolean(items['az-'+i])};
+      const rec=items['az-'+i];
+      return {idx:i,date:ds,letter:a[0],title:a[1],desc:a[2],tag:a[3],done:Boolean(rec),cost:rec?.cost||''};
     }).filter(a=>{
       if(dateFilter==='all')return true;
       if(dateFilter==='exam')return a.tag==='rain'||a.tag==='either';
@@ -939,7 +1153,7 @@ const V={
     });
 
     return `<div class="stack">
-      <section class="card peach">
+      <section class="card hero">
         <div class="row between">
           <div>
             <h2>Dates · 25 Dec 2026 – 24 Dec 2027</h2>
@@ -950,6 +1164,11 @@ const V={
         <div class="row" style="margin-top:10px">
           ${[['all','All'],['sun','☀️ Summer-friendly'],['rain','🌧️ Monsoon-friendly'],['exam','📚 Exam-week']].map(([k,lbl])=>
             `<button class="pill ${dateFilter===k?'on':''}" data-dfilter="${k}">${lbl}</button>`).join('')}
+        </div>
+        <div class="stat-grid" style="margin-top:12px">
+          <div class="stat-box"><div class="big">${azDone}/${AZ_DATES.length}</div><div class="lbl">A–Z dates done</div></div>
+          <div class="stat-box"><div class="big">₹${Math.round(azSpent).toLocaleString('en-IN')}</div><div class="lbl">Logged date spend</div></div>
+          <div class="stat-box"><div class="big">${allPhotos.length}</div><div class="lbl">Saved memories</div></div>
         </div>
       </section>
 
@@ -965,7 +1184,7 @@ const V={
               <input id="date-pick" type="date" min="${YEAR_START}" max="${YEAR_END}" value="${esc(dateView)}" aria-label="Choose date">
               <button class="sm ghost" data-day="1" aria-label="Next day">›</button>
             </div>
-            <div style="background:#FFF9F3;border:1.5px solid var(--line);border-radius:18px;padding:14px">
+            <div style="background:#FFF9F5;border:1.5px solid var(--line);border-radius:18px;padding:14px">
               <div class="row between" style="margin-bottom:6px">
                 <strong>${fmtDate(dateView)}</strong>
                 ${tagBadge(selIdea.tag)}
@@ -1009,7 +1228,7 @@ const V={
         <section class="card">
           <div class="card-h">
             <h2>A–Z Alternate Saturdays</h2>
-            <span class="badge rose">${AZ_DATES.filter((_,i)=>items['az-'+i]).length} / ${AZ_DATES.length} done</span>
+            <span class="badge rose">₹1,000 budget cap</span>
           </div>
           <div class="tiny" style="margin-bottom:10px">Starts <strong>26 Dec 2026 (V: Vision board)</strong> · includes <strong>16 Oct 2027 (A: Art at Cholamandal)</strong></div>
           <div class="stack" style="gap:9px">
@@ -1021,7 +1240,8 @@ const V={
                 </div>
                 <div class="muted" style="font-size:13px">${fmtDate(a.date)} · ${esc(a.desc)}</div>
                 <div class="row">
-                  <button class="sm ${a.done?'primary':'soft'}" data-tick="az-${a.idx}">${a.done?'♥ Done':'♡ Mark done'}</button>
+                  <button class="sm ${a.done?'primary':'soft'}" data-az-toggle="${a.idx}">${a.done?'♥ Done':'♡ Mark done'}</button>
+                  <input id="az-cost-${a.idx}" type="number" min="0" value="${esc(a.cost)}" placeholder="₹ spent" style="max-width:96px;padding:6px 9px;min-height:34px;font-size:13px" aria-label="Date cost in rupees">
                   <button class="sm ghost" data-ics-az="${a.idx}">📅 Alert</button>
                 </div>
               </div>`).join('')}
@@ -1032,31 +1252,33 @@ const V={
   },
 
   Goals(){
+    const p=me(),o=other();
+    const vbOrder=[[p,items['vb-'+p]],[o,items['vb-'+o]]];
     const placementDate=getCountdownDate('placement','2027-06-30');
     const projectDate=getCountdownDate('project','2027-04-15');
     const countdowns=[
-      {key:'placement',label:'💼 Placement goal',date:placementDate,edit:true},
-      {key:'project',label:'🎓 Final-year project',date:projectDate,edit:true},
-      {key:'anniv',label:'💍 Anniversary',date:'2027-02-25'},
-      {key:'yashu',label:'🎀 Yashu’s day',date:'2027-09-11'},
-      {key:'vishnu',label:'🎂 Vishnu’s day',date:'2027-12-25'},
+      {label:'💼 Placement goal',date:placementDate},
+      {label:'🎓 Final-year project',date:projectDate},
+      {label:'💍 Anniversary',date:'2027-02-25'},
+      {label:'🎀 Yashu’s day',date:'2027-09-11'},
+      {label:'🎂 Vishnu’s day',date:'2027-12-25'},
     ];
     const goals=entriesOf('goal').sort((a,b)=>(Number(a[1].rank)||999)-(Number(b[1].rank)||999)||(a[1].d||'').localeCompare(b[1].d||''));
     const saves=listSorted('save');
-    const totalSave=saves.reduce((a,[,o])=>a+(Number(o.n)||0),0);
-    const vbV=items['vb-Vishnu'],vbY=items['vb-Yashu'];
+    const totalSave=saves.reduce((a,[,s])=>a+(Number(s.n)||0),0);
+    const preps=listSorted('prep');
 
     return `<div class="stack">
       <section class="card">
         <div class="card-h">
           <h2>Our Two Vision Boards</h2>
-          <span class="tiny">Upload photos or collage screenshots</span>
+          <span class="tiny">${p}’s board first</span>
         </div>
         <div class="grid2">
-          ${[['Vishnu',vbV],['Yashu',vbY]].map(([who,vb])=>`
+          ${vbOrder.map(([who,vb])=>`
             <div>
               <div class="row between" style="margin-bottom:6px">
-                <strong style="font-size:14px">${who}’s 2027 Vision</strong>
+                <strong style="font-size:14px">${who==='Vishnu'?'🐻':'🐰'} ${who}’s 2027 Vision</strong>
                 ${vb?`<button class="sm ghost" data-del="vb-${who}">Remove</button>`:''}
               </div>
               <div class="vb-box">
@@ -1070,10 +1292,10 @@ const V={
         </div>
       </section>
 
-      <section class="card peach">
+      <section class="card hero">
         <div class="card-h">
           <h2>Countdowns</h2>
-          <span class="tiny">Edit placement / project dates anytime</span>
+          <span class="tiny">Placement & project editable</span>
         </div>
         <div class="stat-grid">
           ${countdowns.map(c=>{
@@ -1127,7 +1349,7 @@ const V={
                   ${steps.map((s,si)=>`
                     <div class="step-row">
                       <label><input type="checkbox" data-step-toggle="${esc(id)}|${si}" ${s.done?'checked':''}><span class="${s.done?'step-done':''}">${esc(s.t)}</span></label>
-                      <button class="sm ghost" style="min-height:26px;padding:2px 7px" data-step-del="${esc(id)}|${si}" aria-label="Delete step">✕</button>
+                      <button class="sm ghost" style="min-height:26px;padding:2px 7px" data-step-del="${esc(id)}|${si}">✕</button>
                     </div>`).join('')}
                 </div>
                 <div class="row nowrap">
@@ -1135,14 +1357,14 @@ const V={
                   <button class="sm soft" style="flex-shrink:0" data-step-add="${esc(id)}">＋ Step</button>
                 </div>
               </div>`;
-            }).join(''):`<div class="empty">No 2027 goals added yet — enter your top goals, rank them, and break each into tiny steps!</div>`}
+            }).join(''):`<div class="empty">No 2027 goals added yet — enter your goals, rank them, and track real progress from ticked steps!</div>`}
           </div>
           <details id="dg" open>
             <summary>＋ Add a 2027 goal</summary>
             <div class="form-stack">
               <input id="goal-title" placeholder="e.g. Land a great placement offer">
               <div class="row nowrap">
-                <select id="goal-who" aria-label="Who owns this goal">
+                <select id="goal-who" aria-label="Owner">
                   <option value="Both">Both</option>
                   <option value="Vishnu">Vishnu</option>
                   <option value="Yashu">Yashu</option>
@@ -1153,57 +1375,90 @@ const V={
           </details>
         </section>
 
-        <section class="card">
-          <div class="card-h">
-            <h2>Savings & Investments (₹)</h2>
-            <span class="badge wine">₹${Math.round(totalSave).toLocaleString('en-IN')}</span>
-          </div>
-          ${saves.length?buildSavingsCharts(saves):`<div class="empty">Nothing logged yet — start with ₹100 or ₹1,000 and watch your real growth chart appear here!</div>`}
-          <details id="ds" open>
-            <summary>＋ Log savings or investment</summary>
-            <div class="form-stack">
-              <div class="grid2">
-                <input id="save-amt" type="number" min="1" placeholder="Amount in ₹">
-                <select id="save-cat" aria-label="Category">${SAVINGS_CATS.map(c=>`<option value="${c}">${c}</option>`).join('')}</select>
-              </div>
-              <input id="save-note" placeholder="Note (e.g. Nifty 50 SIP, Goa fund)">
-              <div class="row nowrap">
-                <input id="save-date" type="date" value="${today}" aria-label="Date">
-                <button class="primary sm" style="flex-shrink:0" data-add="save">Log ₹</button>
-              </div>
+        <div class="stack">
+          <section class="card">
+            <div class="card-h">
+              <h2>Savings & Investments (₹)</h2>
+              <span class="badge wine">₹${Math.round(totalSave).toLocaleString('en-IN')}</span>
             </div>
-          </details>
-          ${saves.length?`<div class="stack" style="gap:7px;margin-top:12px">
-            ${saves.map(([id,o])=>`
-              <div class="item-row">
-                <div>
-                  <div style="font-weight:800;font-size:14px">₹${Math.round(Number(o.n)||0).toLocaleString('en-IN')} · <span class="badge">${esc(o.cat||'Other')}</span></div>
-                  <div class="tiny">${fmtDate(o.d)} · ${esc(o.x||'Savings')} · ${esc(o.by||'')}</div>
+            ${saves.length?buildSavingsCharts(saves):`<div class="empty">Nothing logged yet — start with ₹100 or ₹1,000 and watch your real chart appear here!</div>`}
+            <details id="ds" open>
+              <summary>＋ Log savings or investment</summary>
+              <div class="form-stack">
+                <div class="grid2">
+                  <input id="save-amt" type="number" min="1" placeholder="Amount in ₹">
+                  <select id="save-cat" aria-label="Category">${SAVINGS_CATS.map(c=>`<option value="${c}">${c}</option>`).join('')}</select>
                 </div>
-                <button class="sm ghost" data-del="${esc(id)}">✕</button>
-              </div>`).join('')}
-          </div>`:''}
-        </section>
+                <input id="save-note" placeholder="Note (e.g. Nifty 50 SIP, Goa fund)">
+                <div class="row nowrap">
+                  <input id="save-date" type="date" value="${today}" aria-label="Date">
+                  <button class="primary sm" style="flex-shrink:0" data-add="save">Log ₹</button>
+                </div>
+              </div>
+            </details>
+            ${saves.length?`<div class="stack" style="gap:7px;margin-top:12px">
+              ${saves.map(([id,s])=>`
+                <div class="item-row">
+                  <div>
+                    <div style="font-weight:800;font-size:14px">₹${Math.round(Number(s.n)||0).toLocaleString('en-IN')} · <span class="badge">${esc(s.cat||'Other')}</span></div>
+                    <div class="tiny">${fmtDate(s.d)} · ${esc(s.x||'Savings')} · ${esc(s.by||'')}</div>
+                  </div>
+                  <button class="sm ghost" data-del="${esc(id)}">✕</button>
+                </div>`).join('')}
+            </div>`:''}
+          </section>
+
+          <section class="card">
+            <div class="card-h">
+              <h2>💼 Placement Tracker</h2>
+              <span class="badge ok">${preps.filter(([,x])=>x.stage==='Offer').length} offer${preps.filter(([,x])=>x.stage==='Offer').length===1?'':'s'}</span>
+            </div>
+            <div class="form-stack" style="margin-bottom:10px">
+              <div class="row nowrap">
+                <input id="prep-in" placeholder="Company or milestone (e.g. Zoho SDE)">
+                <select id="prep-stage" style="max-width:120px" aria-label="Stage">${PREP_STAGES.map(s=>`<option value="${s}">${s}</option>`).join('')}</select>
+              </div>
+              <button class="primary sm" data-add="prep">Add milestone</button>
+            </div>
+            <div class="stack" style="gap:6px">
+              ${preps.length?preps.map(([id,x])=>`
+                <div class="item-row">
+                  <div>
+                    <div style="font-weight:700;font-size:14px">${esc(x.x)}</div>
+                    <div class="tiny">${esc(x.by||'')} · ${fmtShort(x.d)}</div>
+                  </div>
+                  <div class="row" style="flex-wrap:nowrap;gap:4px">
+                    <select data-prep-upd="${esc(id)}" style="width:auto;min-height:30px;padding:3px 6px;font-size:12px" aria-label="Update stage">
+                      ${PREP_STAGES.map(s=>`<option value="${s}" ${x.stage===s?'selected':''}>${s}</option>`).join('')}
+                    </select>
+                    <button class="sm ghost" data-del="${esc(id)}">✕</button>
+                  </div>
+                </div>`).join(''):`<div class="empty">Track your final-year applications, mocks & interviews right here!</div>`}
+            </div>
+          </section>
+        </div>
       </div>
     </div>`;
   },
 
   Us(){
+    const p=me(),o=other();
     const notes=listSorted('note');
     const voices=listSorted('voice');
     const letters=listSorted('letter');
     const nudges=listSorted('nudge');
+    const jars=listSorted('jar');
 
     return `<div class="stack">
       <div class="cols-2">
         <div class="stack">
-          <section class="card peach">
+          <section class="card hero">
             <div class="card-h">
               <h2>Love Notes</h2>
               <button class="sm soft" data-hug="1">🤗 Send a hug</button>
             </div>
             <div class="form-stack" style="margin-bottom:12px">
-              <textarea id="note-in" rows="2" placeholder="Write something warm for ${esc(other())}…"></textarea>
+              <textarea id="note-in" rows="2" placeholder="Write something warm for ${esc(o)}…"></textarea>
               <button class="primary" data-add="note">Send love note ♥</button>
             </div>
             <div class="stack" style="gap:8px">
@@ -1221,7 +1476,7 @@ const V={
           <section class="card">
             <div class="card-h">
               <h2>Daily Nudges & Calendar Alerts</h2>
-              <span class="tiny">For ${esc(other())}</span>
+              <span class="tiny">For ${esc(o)}</span>
             </div>
             <div class="row" style="margin-bottom:8px">
               ${['Drink water 💧','30-min prep 📚','Send today’s pic 📸','Call tonight 🌙'].map(q=>
@@ -1238,7 +1493,7 @@ const V={
             ${nudges.length?`<div class="stack" style="gap:6px;margin-top:10px">
               ${nudges.slice(0,5).map(([id,n])=>`
                 <div class="item-row">
-                  <div style="font-size:13.5px"><strong>${esc(n.by||'')} → ${esc(n.to||'')}</strong>: ${esc(n.x)} ${n.done?'<span class="badge">Done ✓</span>':''}</div>
+                  <div style="font-size:13.5px"><strong>${esc(n.by||'')} → ${esc(n.to||'')}</strong>: ${esc(n.x)} ${n.done?'<span class="badge ok">Done ✓</span>':''}</div>
                   <button class="sm ghost" data-del="${esc(id)}">✕</button>
                 </div>`).join('')}
             </div>`:''}
@@ -1252,10 +1507,10 @@ const V={
               <span class="badge">${voices.length} clip${voices.length===1?'':'s'}</span>
             </div>
             <div class="form-stack audio-box" style="margin-bottom:10px">
-              <input id="voice-title" placeholder="Title (e.g. Good luck before exam!)">
+              <input id="voice-title" placeholder="Title (e.g. Good luck before interview!)">
               <div class="row">
-                <button class="sm primary" id="rec-start" data-rec="start" ${recorder?'disabled':''}>● Record (max 45s)</button>
-                <button class="sm danger" id="rec-stop" data-rec="stop" ${recorder?'':'disabled'}>■ Stop</button>
+                <button class="sm primary" data-rec="start" ${recorder?'disabled':''}>● Record (max 45s)</button>
+                <button class="sm danger" data-rec="stop" ${recorder?'':'disabled'}>■ Stop</button>
                 <span class="tiny" id="rec-info">${esc(recStatus||(recorder?`Recording… ${recSec}s`:''))}</span>
               </div>
               ${recBlobUrl?`<audio controls src="${recBlobUrl}"></audio>
@@ -1269,7 +1524,7 @@ const V={
                     <button class="sm ghost" data-del="${esc(id)}">✕</button>
                   </div>
                   ${validAudio(v.audio)?`<audio controls preload="metadata" src="${v.audio}"></audio>`:'<div class="tiny">Audio unavailable</div>'}
-                </div>`).join(''):`<div class="empty">No voice messages yet — tap Record to leave a sweet 15-second message!</div>`}
+                </div>`).join(''):`<div class="empty">No voice messages yet — tap Record to leave a sweet clip!</div>`}
             </div>
           </section>
 
@@ -1311,14 +1566,29 @@ const V={
               }).join(''):`<div class="empty">No future letters sealed yet — write one to unlock on placement day, anniversary, or next birthday!</div>`}
             </div>
           </section>
+
+          <section class="card">
+            <div class="card-h">
+              <h2>🏺 Our Happy Jar</h2>
+              <span class="badge">${jars.length} saved</span>
+            </div>
+            <div class="stack" style="gap:6px">
+              ${jars.length?jars.slice(0,8).map(([id,j])=>`
+                <div class="item-row">
+                  <div><div style="font-size:14px">${esc(j.x)}</div><div class="tiny">${esc(j.by||'')} · ${fmtShort(j.d)}</div></div>
+                  <button class="sm ghost" data-del="${esc(id)}">✕</button>
+                </div>`).join(''):`<div class="empty">Drop tiny wins & happy memories from Today to fill your jar!</div>`}
+            </div>
+          </section>
         </div>
       </div>
     </div>`;
   }
 };
 
-// ---------- Render (preserves open details & typed drafts) ----------
+// ---------- Render ----------
 function draw(){
+  if(!currentUser)return;
   const nav=$('nav');
   const tabs=[['Today','✨'],['Dates','💕'],['Goals','🎯'],['Us','💌']];
   nav.innerHTML=tabs.map(([k,ic])=>`<button data-tab="${k}" class="${k===tab?'on':''}" aria-current="${k===tab?'page':'false'}"><span class="ic">${ic}</span><span>${k}</span></button>`).join('');
@@ -1332,7 +1602,7 @@ function draw(){
   $('view').innerHTML=V[tab]();
 
   openD.forEach(id=>{const d=$(id);if(d)d.open=true});
-  for(const id in keep){const el=$(id);if(el&&el.id!=='date-pick')el.value=keep[id]}
+  for(const id in keep){const el=$(id);if(el&&el.id!=='date-pick'&&!el.id.startsWith('az-cost-'))el.value=keep[id]}
 }
 
 // ---------- Voice Recording ----------
@@ -1381,31 +1651,25 @@ $('open-seal').onclick=()=>{
 };
 $('start-year').onclick=()=>{
   $('bday').hidden=true;
-  setLS('bday_seen_2026','1');
+  if(currentUser==='Vishnu')setLS('bday_seen_vishnu_2026','1');
   burst($('pet-btn'),['♥','✨','🎉']);
 };
-if(!getLS('bday_seen_2026'))showBday();
 
 // ---------- Header Controls ----------
-$('me').value=getLS('me')||'Vishnu';
-$('me').onchange=()=>{setLS('me',me());draw()};
+$('logout-btn').onclick=logout;
 $('pet-btn').onclick=()=>{
   const b=$('pet-btn');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');
-  say(SWEET_LINES[Math.random()*SWEET_LINES.length|0]);
+  const pool=SWEET_LINES[me()]||SWEET_LINES.Vishnu;
+  say(pool[Math.random()*pool.length|0]);
   burst(b,['♥','✨']);
 };
 
 // ---------- Events ----------
 document.addEventListener('change',async e=>{
   const t=e.target;
-  if(t.id==='date-pick'){
-    if(t.value){dateView=t.value;draw()}
-    return;
-  }
+  if(t.id==='date-pick'){if(t.value){dateView=t.value;draw()}return}
   if(t.dataset.vb){
-    const who=t.dataset.vb;
-    const f=t.files&&t.files[0];
-    if(!f)return;
+    const who=t.dataset.vb,f=t.files&&t.files[0];if(!f)return;
     setSync('Compressing vision board…');
     try{
       const img=await compressImage(f,900,.78);
@@ -1415,11 +1679,13 @@ document.addEventListener('change',async e=>{
     return;
   }
   if(t.dataset.stepToggle){
-    const [gid,siStr]=t.dataset.stepToggle.split('|');
-    const g=items[gid];if(!g)return;
+    const [gid,siStr]=t.dataset.stepToggle.split('|'),g=items[gid];if(!g)return;
     const steps=(Array.isArray(g.steps)?g.steps:[]).map((s,i)=>i===Number(siStr)?{...s,done:!s.done}:s);
-    await save(gid,{...g,steps});
-    return;
+    await save(gid,{...g,steps});return;
+  }
+  if(t.dataset.prepUpd){
+    const pid=t.dataset.prepUpd,x=items[pid];if(!x)return;
+    await save(pid,{...x,stage:t.value});return;
   }
 });
 
@@ -1427,6 +1693,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   const ds=b.dataset;
 
+  if(ds.login){burst(b,['♥','✨']);loginAs(ds.login);return}
   if(ds.tab){tab=ds.tab;draw();window.scrollTo({top:0,behavior:'smooth'});return}
   if(ds.bday){showBday();return}
   if(ds.dfilter){dateFilter=ds.dfilter;draw();return}
@@ -1439,35 +1706,44 @@ document.addEventListener('click',async e=>{
   if(ds.surprise){
     const pool=[...AZ_DATES.map(a=>`${a[0]}: ${a[1]}`),...DAILY_BASE.map(x=>x.x)];
     const out=$('surprise-out');let n=0;
-    const spin=()=>{
-      if(!out)return;
-      out.textContent='🎲 '+pool[Math.random()*pool.length|0];
-      if(++n<10)setTimeout(spin,55+n*14);else burst(out,['🎉','♥']);
-    };spin();
-    return;
+    const spin=()=>{if(!out)return;out.textContent='🎲 '+pool[Math.random()*pool.length|0];if(++n<10)setTimeout(spin,55+n*14);else burst(out,['🎉','♥'])};
+    spin();return;
+  }
+  if(ds.ping){
+    burst(b,['💓','♥']);
+    await save(uid('ping'),{t:'ping',d:today,by:me(),to:ds.ping,ts:Date.now()});
+    say(`Sent a “thinking of you” heart to ${ds.ping} 💓`);return;
   }
   if(ds.mood){burst(b,[ds.mood]);await save(`mood-${today}-${me()}`,{t:'mood',d:today,by:me(),x:ds.mood});return}
   if(ds.water){burst(b,['💧']);await save(`water-${today}-${me()}`,{t:'water',d:today,by:me(),n:Number(ds.water)});return}
   if(ds.tick){
-    const on=!items[ds.tick];
-    if(on)burst(b,['♥','✨']);
-    await save(ds.tick,on?{t:'tick',d:today,by:me()}:null);
+    const on=!items[ds.tick];if(on)burst(b,['♥','✨']);
+    await save(ds.tick,on?{t:'tick',d:today,by:me()}:null);return;
+  }
+  if(ds.azToggle!==undefined){
+    const idx=ds.azToggle,key='az-'+idx,cur=items[key];
+    const costVal=Number($('az-cost-'+idx)?.value)||0;
+    if(cur){await save(key,null)}
+    else{burst(b,['💕','✨']);await save(key,{t:'tick',d:today,by:me(),cost:costVal>0?costVal:0})}
     return;
+  }
+  if(ds.jarPick){
+    const jars=listSorted('jar');if(!jars.length)return;
+    jarPick=jars[Math.random()*jars.length|0][1];
+    burst(b,['✨','♥']);draw();return;
   }
   if(ds.del){
     if(b.dataset.confirm!=='1'){
       b.dataset.confirm='1';b.textContent='Sure?';
-      setTimeout(()=>{if(b.isConnected&&b.dataset.confirm==='1'){b.dataset.confirm='';b.textContent=b.classList.contains('danger')?'Delete':'✕'}},3000);
+      setTimeout(()=>{if(b.isConnected&&b.dataset.confirm==='1'){b.dataset.confirm='';b.textContent=b.classList.contains('danger')?'Remove':'✕'}},3000);
       return;
     }
-    await save(ds.del,null);
-    return;
+    await save(ds.del,null);return;
   }
   if(ds.hug){
     burst(b,['🤗','♥','💕']);
     await save(uid('note'),{t:'note',d:today,by:me(),x:'Sent you a big warm hug 🤗'});
-    say(`Hug sent to ${other()} ♥`);
-    return;
+    say(`Hug sent to ${other()} ♥`);return;
   }
   if(ds.nudgeDone){
     const n=items[ds.nudgeDone];
@@ -1477,162 +1753,131 @@ document.addEventListener('click',async e=>{
   if(ds.quickNudge){
     burst(b,['💌']);
     await save(uid('nudge'),{t:'nudge',d:today,by:me(),to:other(),x:ds.quickNudge,done:false});
-    say(`Gentle nudge sent to ${other()} ♥`);
-    return;
+    say(`Gentle nudge sent to ${other()} ♥`);return;
   }
   if(ds.openLet){openLetters.add(ds.openLet);burst(b,['💌','✨']);draw();return}
 
   // ICS exports
   if(ds.icsDaily){
     const tm=($('cal-time')&&$('cal-time').value)||'20:30';
-    downloadICS({title:`Vishnu’s Year Check-in ♥`,date:today,time:tm,durationMin:15,desc:'Log today’s tiny win, mood & a sweet note.',daily:true});
-    say('Calendar alert downloaded — open the .ics file to add it!');
-    return;
+    downloadICS({title:`Vishnu & Yashu Check-in ♥`,date:today,time:tm,durationMin:15,desc:'Log today’s tiny win, mood & a sweet note.',daily:true});
+    say('Calendar alert downloaded — open the .ics file to add it!');return;
   }
-  if(ds.icsIdea){
-    const id=getDailyIdea(today);
-    downloadICS({title:`Date idea: ${id.title}`,date:today,time:'18:30',durationMin:60,desc:id.sub});
-    return;
-  }
-  if(ds.icsDate){
-    const id=getDailyIdea(ds.icsDate);
-    downloadICS({title:`Date idea: ${id.title}`,date:ds.icsDate,time:'17:30',durationMin:90,desc:id.sub});
-    return;
-  }
-  if(ds.icsAz){
-    const i=Number(ds.icsAz),a=AZ_DATES[i],d=addDays(AZ_START,i*14);
-    downloadICS({title:`A–Z Date (${a[0]}): ${a[1]}`,date:d,time:'10:00',durationMin:180,desc:a[2]});
-    return;
-  }
-  if(ds.icsCd){
-    const [lbl,dt]=ds.icsCd.split('|');
-    downloadICS({title:lbl,date:dt,time:'09:00',durationMin:30,desc:'Vishnu’s Year countdown milestone ♥'});
-    return;
-  }
+  if(ds.icsIdea){const id=getDailyIdea(today);downloadICS({title:`Date idea: ${id.title}`,date:today,time:'18:30',durationMin:60,desc:id.sub});return}
+  if(ds.icsDate){const id=getDailyIdea(ds.icsDate);downloadICS({title:`Date idea: ${id.title}`,date:ds.icsDate,time:'17:30',durationMin:90,desc:id.sub});return}
+  if(ds.icsAz){const i=Number(ds.icsAz),a=AZ_DATES[i],d=addDays(AZ_START,i*14);downloadICS({title:`A–Z Date (${a[0]}): ${a[1]}`,date:d,time:'10:00',durationMin:180,desc:a[2]});return}
+  if(ds.icsCd){const [lbl,dt]=ds.icsCd.split('|');downloadICS({title:lbl,date:dt,time:'09:00',durationMin:30,desc:'Our 2027 countdown milestone ♥'});return}
 
-  // Countdown dates
+  // Countdowns
   if(ds.saveCd){
     const pl=$('cd-placement').value,pr=$('cd-project').value;
     if(pl)await save('cd-placement',{t:'cfg',d:today,open:pl});
     if(pr)await save('cd-project',{t:'cfg',d:today,open:pr});
-    say('Countdown dates updated ♥');
-    return;
+    say('Countdown dates updated ♥');return;
   }
 
-  // Goal reorder & steps
+  // Goals
   if(ds.gmove){
     const [gid,dirStr]=ds.gmove.split('|'),dir=Number(dirStr);
     const list=entriesOf('goal').sort((a,b)=>(Number(a[1].rank)||999)-(Number(b[1].rank)||999)||(a[1].d||'').localeCompare(b[1].d||''));
-    const idx=list.findIndex(([id])=>id===gid);
-    const swap=idx+dir;
+    const idx=list.findIndex(([id])=>id===gid),swap=idx+dir;
     if(idx>=0&&swap>=0&&swap<list.length){
       const tmp=list[idx];list[idx]=list[swap];list[swap]=tmp;
-      for(let i=0;i<list.length;i++){
-        const [id,o]=list[i];
-        if(o.rank!==i+1)await save(id,{...o,rank:i+1});
-      }
-    }
-    return;
+      for(let i=0;i<list.length;i++){const [id,o]=list[i];if(o.rank!==i+1)await save(id,{...o,rank:i+1})}
+    }return;
   }
   if(ds.stepAdd){
     const gid=ds.stepAdd,inp=$('step-in-'+gid),val=inp?inp.value.trim():'';
-    if(!val)return;
-    const g=items[gid];if(!g)return;
+    if(!val)return;const g=items[gid];if(!g)return;
     const steps=[...(Array.isArray(g.steps)?g.steps:[]),{t:val,done:false}];
-    inp.value='';
-    await save(gid,{...g,steps});
-    return;
+    inp.value='';await save(gid,{...g,steps});return;
   }
   if(ds.stepDel){
     const [gid,siStr]=ds.stepDel.split('|'),g=items[gid];if(!g)return;
     const steps=(Array.isArray(g.steps)?g.steps:[]).filter((_,i)=>i!==Number(siStr));
-    await save(gid,{...g,steps});
-    return;
+    await save(gid,{...g,steps});return;
   }
 
-  // Voice recorder actions
+  // Voice recorder
   if(ds.rec==='start'){await startRecording();return}
   if(ds.rec==='stop'){if(recorder)recorder.stop();return}
-  if(ds.rec==='discard'){
-    if(recBlobUrl)URL.revokeObjectURL(recBlobUrl);
-    recBlobUrl='';recDataUrl='';recStatus='';draw();return;
-  }
+  if(ds.rec==='discard'){if(recBlobUrl)URL.revokeObjectURL(recBlobUrl);recBlobUrl='';recDataUrl='';recStatus='';draw();return}
   if(ds.rec==='save'){
     if(!recDataUrl)return;
     const title=($('voice-title')&&$('voice-title').value.trim())||'Voice message';
     await save(uid('voice'),{t:'voice',d:today,by:me(),x:title,audio:recDataUrl});
     if(recBlobUrl)URL.revokeObjectURL(recBlobUrl);
-    recBlobUrl='';recDataUrl='';recStatus='Saved ♥';
-    burst(b,['🎙️','♥']);draw();return;
+    recBlobUrl='';recDataUrl='';recStatus='Saved ♥';burst(b,['🎙️','♥']);draw();return;
   }
 
   // Add forms
   if(ds.add){
-    const kind=ds.add;
-    if(kind==='habit'){
-      const v=$('new-habit').value.trim();if(!v)return;
-      $('new-habit').value='';
-      await save(uid('habit'),{t:'habit',d:today,by:me(),x:v});
-    }else if(kind==='learn'){
+    const k=ds.add;
+    if(k==='habit'){
+      const v=$('new-habit').value.trim();if(!v)return;$('new-habit').value='';
+      await save(uid('habit'),{t:'habit',d:today,owner:me(),x:v});
+    }else if(k==='learn'){
       const x=$('learn-topic').value.trim();if(!x)return;
       const min=Math.max(0,Number($('learn-min').value)||0);
       $('learn-topic').value='';$('learn-min').value='';
-      await save(uid('learn'),{t:'learn',d:today,by:me(),x,min});
-      burst(b,['📚','✨']);
-    }else if(kind==='photo'||kind==='memory'){
-      const fileEl=$(kind==='photo'?'photo-file':'mem-file');
-      const capEl=$(kind==='photo'?'photo-cap':'mem-cap');
-      const dateEl=kind==='memory'?$('mem-date'):null;
-      const f=fileEl&&fileEl.files&&fileEl.files[0];
-      if(!f){say('Choose a photo first.');return}
+      await save(uid('learn'),{t:'learn',d:today,by:me(),x,min});burst(b,['📚','✨']);
+    }else if(k==='photo'||k==='memory'){
+      const fileEl=$(k==='photo'?'photo-file':'mem-file');
+      const capEl=$(k==='photo'?'photo-cap':'mem-cap');
+      const dateEl=k==='memory'?$('mem-date'):null;
+      const f=fileEl&&fileEl.files&&fileEl.files[0];if(!f){say('Choose a photo first.');return}
       setSync('Compressing photo…');
       try{
         const img=await compressImage(f,720,.72);
-        const cap=capEl?capEl.value.trim():'';
-        const d=(dateEl&&dateEl.value)||today;
-        await save(uid('photo'),{t:'photo',d,by:me(),x:cap,img});
+        await save(uid('photo'),{t:'photo',d:(dateEl&&dateEl.value)||today,by:me(),x:capEl?capEl.value.trim():'',img});
         burst(b,['📸','♥']);
       }catch(err){setSync('Could not read that image','err')}
-    }else if(kind==='goal'){
+    }else if(k==='goal'){
       const x=$('goal-title').value.trim();if(!x)return;
       const who=$('goal-who').value||'Both';
-      const rank=entriesOf('goal').length+1;
       $('goal-title').value='';
-      await save(uid('goal'),{t:'goal',d:today,by:who,x,rank,steps:[]});
-      burst(b,['🎯','✨']);
-    }else if(kind==='save'){
+      await save(uid('goal'),{t:'goal',d:today,by:who,x,rank:entriesOf('goal').length+1,steps:[]});burst(b,['🎯','✨']);
+    }else if(k==='save'){
       const n=Number($('save-amt').value);if(!(n>0)){say('Enter a valid amount in ₹.');return}
       const cat=$('save-cat').value||'Other';
       const x=$('save-note').value.trim()||cat;
       const d=$('save-date').value||today;
       $('save-amt').value='';$('save-note').value='';
-      await save(uid('save'),{t:'save',d,by:me(),n,cat,x});
-      burst(b,['✨','♥']);
-    }else if(kind==='note'){
-      const x=$('note-in').value.trim();if(!x)return;
-      $('note-in').value='';
-      await save(uid('note'),{t:'note',d:today,by:me(),x});
-      burst(b,['💌','♥']);
-    }else if(kind==='nudge'){
-      const x=$('nudge-in').value.trim();if(!x)return;
-      $('nudge-in').value='';
+      await save(uid('save'),{t:'save',d,by:me(),n,cat,x});burst(b,['✨','♥']);
+    }else if(k==='prep'){
+      const x=$('prep-in').value.trim();if(!x)return;
+      const stage=$('prep-stage').value||'Prep';
+      $('prep-in').value='';
+      await save(uid('prep'),{t:'prep',d:today,by:me(),x,stage});burst(b,['💼','✨']);
+    }else if(k==='jar'){
+      const x=$('jar-in').value.trim();if(!x)return;
+      $('jar-in').value='';
+      await save(uid('jar'),{t:'jar',d:today,by:me(),x});burst(b,['🏺','♥']);
+      say('Dropped into your Happy Jar ♥');
+    }else if(k==='note'||k==='quicklove'){
+      const el=$(k==='quicklove'?'quick-love':'note-in');
+      const x=el.value.trim();if(!x)return;el.value='';
+      await save(uid('note'),{t:'note',d:today,by:me(),x});burst(b,['💌','♥']);
+      say(`Love note sent to ${other()} ♥`);
+    }else if(k==='nudge'){
+      const x=$('nudge-in').value.trim();if(!x)return;$('nudge-in').value='';
       await save(uid('nudge'),{t:'nudge',d:today,by:me(),to:other(),x,done:false});
       say(`Gentle nudge sent to ${other()} ♥`);
-    }else if(kind==='letter'){
+    }else if(k==='letter'){
       const title=$('let-title').value.trim()||'Future letter';
       const x=$('let-body').value.trim();
       const open=$('let-open').value;
       if(!x||!open){say('Write the letter and choose an unlock date.');return}
       $('let-title').value='';$('let-body').value='';$('let-open').value='';
       await save(uid('letter'),{t:'letter',d:today,by:me(),title,x,open});
-      burst(b,['💌','✨']);
-      say(`Letter sealed until ${fmtDate(open)} ♥`);
+      burst(b,['💌','✨']);say(`Letter sealed until ${fmtDate(open)} ♥`);
     }
   }
 });
 
-// Initial render + live sync (no APP_CODE needed!)
-draw();
+// Boot
+applyUserChrome();
+if(currentUser)draw();
 sync(true);
 setInterval(()=>{if(!document.hidden)sync(false)},8000);
 })();
