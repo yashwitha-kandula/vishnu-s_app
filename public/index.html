@@ -714,6 +714,7 @@ function setSync(text,cls=''){
 }
 
 async function sync(force=false){
+  if(location.protocol==='file:'){setSync('Open https://vishnu-s.onrender.com (not local file)','err');return}
   if(syncing||savingCount>0)return;
   syncing=true;
   try{
@@ -738,6 +739,7 @@ async function sync(force=false){
 }
 
 async function save(id,obj){
+  if(location.protocol==='file:'){setSync('Open https://vishnu-s.onrender.com (not local file)','err');return}
   const had=Object.prototype.hasOwnProperty.call(items,id);
   const prev=items[id];
   if(obj)items[id]=obj;else delete items[id];
@@ -745,10 +747,11 @@ async function save(id,obj){
   savingCount++;
   setSync('Saving…');
   try{
-    const r=await fetch('/api/items/'+encodeURIComponent(id),{
-      method:obj?'PUT':'DELETE',
+    const url='/api/items/'+encodeURIComponent(id)+(obj?'':'/delete');
+    const r=await fetch(url,{
+      method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:obj?JSON.stringify(obj):undefined
+      body:obj?JSON.stringify(obj):'{}'
     });
     if(!r.ok)throw Error(String(r.status));
     const j=await r.json().catch(()=>null);
@@ -758,7 +761,7 @@ async function save(id,obj){
   }catch(e){
     if(had)items[id]=prev;else delete items[id];
     const m=String(e&&e.message||'');
-    setSync(m==='413'?'Too large — try a smaller file':'Save failed'+(m?' ('+m+')':''),'err');
+    setSync(m==='413'?'Too large — try a smaller file':'Save failed'+(m?' ('+m+')':'')+' @ '+location.host,'err');
     if(currentUser)draw();
   }finally{savingCount--}
 }

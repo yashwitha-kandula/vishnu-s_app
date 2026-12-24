@@ -82,7 +82,7 @@ app.param('id', (req, res, next, id) =>
     : res.sendStatus(400)
 );
 
-app.put('/api/items/:id', wrap(async (req, res) => {
+const saveItem = wrap(async (req, res) => {
   const d = req.body;
   if (!d || typeof d !== 'object' || typeof d.t !== 'string' || typeof d.d !== 'string') {
     return res.sendStatus(400);
@@ -97,9 +97,9 @@ app.put('/api/items/:id', wrap(async (req, res) => {
   }
   ver++;
   res.json({ ok: true, v: String(ver) });
-}));
+});
 
-app.delete('/api/items/:id', wrap(async (req, res) => {
+const deleteItem = wrap(async (req, res) => {
   if (pool) {
     await pool.query('delete from items where id=$1', [req.params.id]);
   } else {
@@ -107,7 +107,12 @@ app.delete('/api/items/:id', wrap(async (req, res) => {
   }
   ver++;
   res.json({ ok: true, v: String(ver) });
-}));
+});
+
+app.put('/api/items/:id', saveItem);
+app.post('/api/items/:id', saveItem);
+app.delete('/api/items/:id', deleteItem);
+app.post('/api/items/:id/delete', deleteItem);
 
 app.use((err, _req, res, _next) => {
   if (err && err.type === 'entity.too.large') return res.status(413).json({ error: 'Payload too large' });
