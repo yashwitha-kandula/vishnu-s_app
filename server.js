@@ -1,5 +1,4 @@
 const express = require('express');
-const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { Pool } = require('pg');
@@ -28,9 +27,7 @@ function loadEnvFile(name) {
 loadEnvFile('.env.local');
 loadEnvFile('.env');
 
-const { APP_CODE: RAW_APP_CODE, DATABASE_URL, PORT = 3000 } = process.env;
-const APP_CODE = (RAW_APP_CODE || '').trim();
-if (!APP_CODE || APP_CODE.length < 8) throw Error('Set APP_CODE (8+ characters)');
+const { DATABASE_URL, PORT = 3000 } = process.env;
 if (!DATABASE_URL && process.env.RENDER) throw Error('Set DATABASE_URL');
 
 const needsSSL =
@@ -46,25 +43,26 @@ const pool = DATABASE_URL
 
 const mem = new Map();
 let ver = Date.now();
-const h = s => crypto.createHash('sha256').update(String(s)).digest();
 const pubDir = path.join(__dirname, 'public');
 const indexFile = fs.existsSync(path.join(pubDir, 'index.html'))
   ? path.join(pubDir, 'index.html')
   : path.join(__dirname, 'index.html');
 
 const app = express();
+app.disable('x-powered-by');
 app.use(express.static(pubDir));
 app.get('/', (req, res) => res.sendFile(indexFile));
-app.use(
-  '/api',
-  (req, res, next) =>
-    crypto.timingSafeEqual(h((req.get('x-key') || '').trim()), h(APP_CODE))
-      ? next()
-      : res.sendStatus(401),
-  express.json({ limit: '2mb' })
-);
+
+app.use('/api', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+}, express.json({ limit: '5mb' }));
 
 const wrap = f => (req, res, next) => f(req, res).catch(next);
+
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true, db: Boolean(pool), v: String(ver) });
+});
 
 app.get('/api/items', wrap(async (req, res) => {
   const v = String(ver);
@@ -76,14 +74,19 @@ app.get('/api/items', wrap(async (req, res) => {
 }));
 
 app.param('id', (req, res, next, id) =>
-  /^[\w\p{Extended_Pictographic}-]{1,80}$/u.test(id) && id !== '__proto__'
+  /^[\w\p{Extended_Pictographic}-]{1,100}$/u.test(id) &&
+  id !== '__proto__' &&
+  id !== 'constructor' &&
+  id !== 'prototype'
     ? next()
     : res.sendStatus(400)
 );
 
 app.put('/api/items/:id', wrap(async (req, res) => {
   const d = req.body;
-  if (!d || typeof d.t !== 'string' || typeof d.d !== 'string') return res.sendStatus(400);
+  if (!d || typeof d !== 'object' || typeof d.t !== 'string' || typeof d.d !== 'string') {
+    return res.sendStatus(400);
+  }
   if (pool) {
     await pool.query(
       'insert into items values($1,$2) on conflict(id) do update set data=$2',
@@ -93,7 +96,7 @@ app.put('/api/items/:id', wrap(async (req, res) => {
     mem.set(req.params.id, d);
   }
   ver++;
-  res.sendStatus(204);
+  res.json({ ok: true, v: String(ver) });
 }));
 
 app.delete('/api/items/:id', wrap(async (req, res) => {
@@ -103,10 +106,11 @@ app.delete('/api/items/:id', wrap(async (req, res) => {
     mem.delete(req.params.id);
   }
   ver++;
-  res.sendStatus(204);
+  res.json({ ok: true, v: String(ver) });
 }));
 
 app.use((err, _req, res, _next) => {
+  if (err && err.type === 'entity.too.large') return res.status(413).json({ error: 'Payload too large' });
   console.error(err);
   res.sendStatus(500);
 });

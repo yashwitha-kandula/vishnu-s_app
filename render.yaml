@@ -6,7 +6,5 @@ services:
     buildCommand: npm install
     startCommand: npm start
     envVars:
-      - key: APP_CODE
-        sync: false
       - key: DATABASE_URL
         sync: false
