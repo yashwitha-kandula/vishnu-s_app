@@ -724,13 +724,16 @@ async function sync(force=false){
       items=j.items||{};
       ready=true;
       setSync('Synced ♥','ok');
-      if(currentUser)draw();
+      if(currentUser){
+        try{draw()}catch(uiErr){console.error('Render error:',uiErr);setSync('UI error: '+(uiErr&&uiErr.message||'unknown'),'err')}
+      }
     }else if(r.status===204){
       ready=true;
       setSync('Synced ♥','ok');
-    }else throw Error(String(r.status));
+    }else throw Error('HTTP '+r.status);
   }catch(e){
-    setSync('Offline — retrying…','err');
+    console.error('Sync error:',e);
+    setSync('Offline ('+(e&&e.message||'network')+') — retrying…','err');
   }finally{syncing=false}
 }
 
