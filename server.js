@@ -28,7 +28,8 @@ function loadEnvFile(name) {
 loadEnvFile('.env.local');
 loadEnvFile('.env');
 
-const { APP_CODE, DATABASE_URL, PORT = 3000 } = process.env;
+const { APP_CODE: RAW_APP_CODE, DATABASE_URL, PORT = 3000 } = process.env;
+const APP_CODE = (RAW_APP_CODE || '').trim();
 if (!APP_CODE || APP_CODE.length < 8) throw Error('Set APP_CODE (8+ characters)');
 if (!DATABASE_URL && process.env.RENDER) throw Error('Set DATABASE_URL');
 
@@ -57,10 +58,10 @@ app.get('/', (req, res) => res.sendFile(indexFile));
 app.use(
   '/api',
   (req, res, next) =>
-    crypto.timingSafeEqual(h(req.get('x-key') || ''), h(APP_CODE))
+    crypto.timingSafeEqual(h((req.get('x-key') || '').trim()), h(APP_CODE))
       ? next()
       : res.sendStatus(401),
-  express.json({ limit: '300kb' })
+  express.json({ limit: '2mb' })
 );
 
 const wrap = f => (req, res, next) => f(req, res).catch(next);

@@ -44,9 +44,20 @@ if(!get('seen'))show();
 $('me').value=get('me')||'Vishnu';$('me').onchange=()=>{put('me',$('me').value);draw()};
 function theme(v){const c=v.split(',');['--bg','--ink','--pink'].forEach((k,i)=>document.documentElement.style.setProperty(k,c[i]))}
 $('theme').onchange=e=>{theme(e.target.value);put('theme',e.target.value)};if(get('theme')){$('theme').value=get('theme');theme(get('theme'))}
-async function save(id,o){if(!ready)return alertMsg('Still loading, try again in a moment.');
+async function save(id,o){
+ if(!ready)return alertMsg('Enter your secret code first (open /#YOUR_CODE).');
+ const prev=items[id],had=Object.prototype.hasOwnProperty.call(items,id);
  if(o)items[id]=o;else delete items[id];
- try{if(db){const r=db.doc('items/'+id);o?await r.set(o):await r.delete()}else if(!put('items',JSON.stringify(items)))alertMsg('Could not save: storage is full or blocked.')}catch(e){alertMsg('Could not save. Check access or connection.')}draw()}
+ draw();
+ try{
+  if(db){alertMsg('Saving…');const r=db.doc('items/'+id);o?await r.set(o):await r.delete();alertMsg('Saved & synced ♥')}
+  else if(!put('items',JSON.stringify(items)))alertMsg('Could not save: storage is full or blocked.');
+ }catch(e){
+  if(had)items[id]=prev;else delete items[id];
+  const m=String(e&&e.message||'');
+  alertMsg(m==='401'?'Wrong secret code (401). Open /#YOUR_CODE.':m==='413'?'Photo too large (413). Try a smaller one.':`Could not save${m?' ('+m+')':''}. Check connection.`);
+  draw();
+ }}
 const alertMsg=t=>{$('sync').textContent=t};
 const list=t=>Object.entries(items).filter(([,o])=>o.t===t).sort((a,b)=>b[1].d.localeCompare(a[1].d));
 const days=d=>Math.ceil((new Date(d+'T00:00')-new Date(today+'T00:00'))/864e5);
@@ -101,13 +112,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   ['cap','amt','open',t].forEach(i=>{if($(i))$(i).value=''});save(t+Date.now(),o)}});
 function local(){db=null;try{items=JSON.parse(get('items'))||{}}catch(e){}ready=true;alertMsg('Saved on this device only.');draw()}
 draw();
-(()=>{let key=location.hash.slice(1)||get('key')||'',ver='',busy=false;
+(()=>{let key=decodeURIComponent(location.hash.slice(1)||'').trim()||(get('key')||'').trim(),ver='',busy=false,saving=0,asked=false;
  const call=(u,o={})=>fetch(u,{...o,headers:{'x-key':key,'content-type':'application/json'}});
- const send=async(id,o)=>{const r=await call('/api/items/'+encodeURIComponent(id),o);if(!r.ok)throw Error(r.status)};
+ const send=async(id,o)=>{saving++;try{const r=await call('/api/items/'+encodeURIComponent(id),o);if(!r.ok)throw Error(r.status);ver=''}finally{saving--}};
  db={doc:p=>{const id=p.split('/')[1];return{set:o=>send(id,{method:'PUT',body:JSON.stringify(o)}),delete:()=>send(id,{method:'DELETE'})}}};
- async function sync(){if(busy)return;busy=true;try{const r=await call('/api/items?v='+ver);
-  if(r.status===401){ready=false;key=prompt('Enter our secret code')||'';if(!key)alertMsg('Open the private link to sync.')}
-  else if(r.status===200){const j=await r.json();ver=j.v;items=j.items;ready=true;put('key',key);alertMsg('Synced on all devices ♥');draw()}
-  else if(r.status===204){ready=true;alertMsg('Synced on all devices ♥')}else throw 0}catch(e){alertMsg('Cannot reach the server, retrying…')}busy=false}
+ async function sync(){if(busy||saving>0)return;busy=true;try{const r=await call('/api/items?v='+ver);
+  if(r.status===401){ready=false;try{localStorage.removeItem('key')}catch(e){}
+   if(!asked){asked=true;const entered=(prompt('Enter our secret code')||'').trim();if(entered){key=entered;busy=false;return sync()}}
+   alertMsg('Locked — open https://vishnu-s.onrender.com/#YOUR_CODE to save & sync.')}
+  else if(r.status===200){const j=await r.json();ver=j.v;items=j.items;ready=true;asked=false;put('key',key);alertMsg('Synced on all devices ♥');draw()}
+  else if(r.status===204){ready=true;asked=false;alertMsg('Synced on all devices ♥')}else throw 0}catch(e){alertMsg('Cannot reach the server, retrying…')}busy=false}
  sync();setInterval(()=>{if(key&&!document.hidden)sync()},8000)})();
 </script>
